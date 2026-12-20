@@ -253,6 +253,24 @@ body.dnd,body.dnd *{cursor:grabbing!important;user-select:none!important;-webkit
   .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 .toast .btn{margin-right:10px;color:var(--ink)}
+
+/* انتخاب‌گر تاریخ شمسی */
+.jdp{position:fixed;z-index:200;width:292px;background:var(--card);border:1.5px solid var(--yel);border-radius:18px;padding:10px;box-shadow:0 18px 40px -10px rgba(5,9,28,.85);color:var(--ink);direction:rtl;font-size:14px}
+.jdp .jh{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.jdp .jh select{flex:1;min-width:0;min-height:36px;padding:0 6px;font-size:14px;border-radius:10px}
+.jdp .jh button{flex:none;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:linear-gradient(180deg,#42538a,#37467a);cursor:pointer;color:var(--ink);font-size:13px;padding:0}
+.jdp .jg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.jdp .jw{color:var(--mut);font-size:12px;padding:4px 0}
+.jdp .jd{min-height:34px;border-radius:10px;border:1.5px solid transparent;background:transparent;cursor:pointer;font:inherit;color:var(--ink);padding:0}
+.jdp .jd:hover{background:rgba(255,255,255,.14)}
+.jdp .jd.fr{color:var(--bad)}
+.jdp .jd.td{border-color:var(--yel)}
+.jdp .jd.on{background:var(--pri);color:var(--priink);border-color:var(--pri2);font-weight:700}
+.jdp .jf{display:flex;gap:6px;margin-top:8px}
+.jdp .jf button{flex:1;min-height:34px;border-radius:10px;border:1.5px solid var(--line);background:linear-gradient(180deg,#42538a,#37467a);color:var(--ink);cursor:pointer;font:inherit;font-size:13px;padding:0}
+.jdp .jf button.cl{color:var(--bad)}
+.jdp.sheet{left:50%!important;top:auto!important;bottom:12px;transform:translateX(-50%);width:min(340px,calc(100vw - 16px))}
+.jdp.sheet .jd{min-height:40px}
 </style>
 </head>
 <body>
@@ -686,7 +704,7 @@ function renderTable(){
   if(!cls.students.length){box.innerHTML='<div class="card empty">این کلاس هنوز دانش‌آموزی ندارد. از «ورود اسامی» یا «دانش‌آموز» استفاده کنید.</div>';return}
   var q=nrm(query);
   var h='<div class="tw'+(compact?' compact':'')+'"><table class="gt"><thead><tr><th class="nm">دانش‌آموز ('+fmt(cls.students.length)+')</th><th class="nidcol" style="min-width:130px">کد ملی</th>';
-  cls.cols.forEach(function(c,ci){h+='<th class="col"><div class="colhead" data-act="editcol" data-c="'+c.id+'" title="'+esc((c.subject||'نمره بدون‌نام')+(c.reason?' — '+c.reason:'')+(c.date?' — '+c.date:''))+'">'+(esc(c.subject)||('#'+fmt(ci+1)))+(c.date?'<br><small style="font-weight:400;opacity:.65">'+esc(c.date)+'</small>':'')+(c.doc?' 📎':'')+'</div><input class="cf" data-c="'+c.id+'" data-f="subject" placeholder="موضوع نمره" value="'+esc(c.subject)+'"><input class="cf" data-c="'+c.id+'" data-f="reason" placeholder="علت / توضیح" value="'+esc(c.reason)+'"><input class="cf" data-c="'+c.id+'" data-f="date" placeholder="تاریخ (شمسی)" value="'+esc(c.date||'')+'"><button class="docb" data-act="doc" data-c="'+c.id+'" title="تصویر سند این ستون">'+(c.doc?'🖼 مشاهده سند':'📎 بارگذاری سند')+'</button><button class="x" data-act="delcol" data-c="'+c.id+'">حذف ستون</button></th>'});
+  cls.cols.forEach(function(c,ci){h+='<th class="col"><div class="colhead" data-act="editcol" data-c="'+c.id+'" title="'+esc((c.subject||'نمره بدون‌نام')+(c.reason?' — '+c.reason:'')+(c.date?' — '+c.date:''))+'">'+(esc(c.subject)||('#'+fmt(ci+1)))+(c.date?'<br><small style="font-weight:400;opacity:.65">'+esc(c.date)+'</small>':'')+(c.doc?' 📎':'')+'</div><input class="cf" data-c="'+c.id+'" data-f="subject" placeholder="موضوع نمره" value="'+esc(c.subject)+'"><input class="cf" data-c="'+c.id+'" data-f="reason" placeholder="علت / توضیح" value="'+esc(c.reason)+'"><input class="cf" data-c="'+c.id+'" data-f="date" inputmode="none" autocomplete="off" placeholder="تاریخ (شمسی)" value="'+esc(c.date||'')+'"><button class="docb" data-act="doc" data-c="'+c.id+'" title="تصویر سند این ستون">'+(c.doc?'🖼 مشاهده سند':'📎 بارگذاری سند')+'</button><button class="x" data-act="delcol" data-c="'+c.id+'">حذف ستون</button></th>'});
   h+='<th>نمره انضباطی</th><th>غیبت</th><th class="sidah">نمره واردشده<br>در سیدا</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
   cls.students.forEach(function(st,i){
     if(q&&nrm(st.name).indexOf(q)<0)return;
@@ -1491,7 +1509,7 @@ async function doPublish(){
 function openEditCol(cid){
   var cls=curCls(),col=cls&&cls.cols.find(function(c){return c.id===cid});if(!col)return;
   M={type:'editcol',cid:cid};
-  openModal('<h2>ویرایش ستون نمره</h2><div class="lbl">موضوع نمره</div><input id="ecsubj" style="width:100%" value="'+esc(col.subject)+'" placeholder="مثلاً نمره کلاسی"><div class="lbl">تاریخ (تقویم شمسی)</div><input id="ecdate" style="width:100%" value="'+esc(col.date||'')+'" placeholder="مثلاً ۱۴۰۴/۰۷/۰۱"><div class="lbl">علت / توضیح</div><input id="ecreason" style="width:100%" value="'+esc(col.reason)+'"><div class="row" style="margin-top:14px"><button class="btn pri" data-m="ecok">ذخیره</button><button class="btn" data-m="ecdoc">📎 سند (تصویر)</button><button class="btn dan" data-m="ecdel">حذف ستون</button><button class="btn" data-m="close">انصراف</button></div>');
+  openModal('<h2>ویرایش ستون نمره</h2><div class="lbl">موضوع نمره</div><input id="ecsubj" style="width:100%" value="'+esc(col.subject)+'" placeholder="مثلاً نمره کلاسی"><div class="lbl">تاریخ (تقویم شمسی)</div><input id="ecdate" inputmode="none" autocomplete="off" style="width:100%" value="'+esc(col.date||'')+'" placeholder="مثلاً ۱۴۰۴/۰۷/۰۱"><div class="lbl">علت / توضیح</div><input id="ecreason" style="width:100%" value="'+esc(col.reason)+'"><div class="row" style="margin-top:14px"><button class="btn pri" data-m="ecok">ذخیره</button><button class="btn" data-m="ecdoc">📎 سند (تصویر)</button><button class="btn dan" data-m="ecdel">حذف ستون</button><button class="btn" data-m="close">انصراف</button></div>');
   setTimeout(function(){var i=document.getElementById('ecsubj');if(i){i.focus();i.select()}},50);
 }
 /* ---------- نمایندهٔ ثبت نمره (دانش‌آموز منتخب) ---------- */
@@ -1570,7 +1588,7 @@ async function delegateFetch(){
         if(mc)h+='<div class="sub">ادامهٔ ارسال قبلی — به ستون «'+esc(mc.subject||'بدون‌نام')+'»'+(mc.date?' (تاریخ: '+esc(mc.date)+')':'')+' اضافه می‌شود.</div>';
         else{
           h+='<div class="lbl" style="margin-top:0">عنوان نمره</div><input class="gtitle" data-g="'+gi+'" style="width:100%" value="'+esc(g.title)+'" placeholder="بدون عنوان">';
-          h+='<div class="lbl">تاریخ (تقویم شمسی)</div><input class="gdate" data-g="'+gi+'" style="width:100%" value="'+esc(g.date)+'" placeholder="مثلاً ۱۴۰۴/۰۷/۰۱">';
+          h+='<div class="lbl">تاریخ (تقویم شمسی)</div><input class="gdate" inputmode="none" autocomplete="off" data-g="'+gi+'" style="width:100%" value="'+esc(g.date)+'" placeholder="مثلاً ۱۴۰۴/۰۷/۰۱">';
           if(g.reason)h+='<div class="sub">توضیح نماینده: '+esc(g.reason)+'</div>';
         }
       }else h+='<div class="lbl" style="margin-top:0">'+(g.kind==='abs'?'غیبت':'مثبت / منفی')+'</div>';
@@ -2066,25 +2084,36 @@ $app.addEventListener('keydown',function(e){
   }
   var t=e.target;
   if(!t.classList||!t.classList.contains('sc'))return;
-  if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp'){
-    e.preventDefault();
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key;
+  if(!(k==='Enter'||k==='ArrowDown'||k==='ArrowUp'||k==='ArrowLeft'||k==='ArrowRight'||k==='Home'||k==='End'||k==='PageDown'||k==='PageUp'))return;
+  /* اگر مکان‌نما وسط متن خانه است، چپ/راست/Home/End برای ویرایش متن آزاد می‌ماند */
+  if(k==='ArrowLeft'||k==='ArrowRight'||k==='Home'||k==='End'){
+    var sa=t.selectionStart,sb=t.selectionEnd,sn=t.value.length;
+    if(sa===sb&&sa>0&&sa<sn)return;
+  }
+  e.preventDefault();
+  var target=null;
+  if(k==='Enter'||k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp'){
     var col=Array.prototype.slice.call($app.querySelectorAll('.sc[data-c="'+t.dataset.c+'"]'));
     var i=col.indexOf(t);
-    var ni=e.key==='ArrowUp'?i-1:i+1;
-    if(col[ni]){col[ni].focus();col[ni].select()}
-    return;
-  }
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-    var atStart=t.selectionStart===0&&t.selectionEnd===0;
-    var atEnd=t.selectionStart===t.value.length&&t.selectionEnd===t.value.length;
-    if(e.key==='ArrowLeft'&&!atStart)return;
-    if(e.key==='ArrowRight'&&!atEnd)return;
+    var step=(k==='PageDown'||k==='PageUp')?10:1;
+    var dir=(k==='ArrowUp'||k==='PageUp'||(k==='Enter'&&e.shiftKey))?-1:1;
+    var ni=Math.max(0,Math.min(col.length-1,i+dir*step));
+    target=col[ni];
+  }else{
     var row=t.closest('tr');if(!row)return;
     var cells=Array.prototype.slice.call(row.querySelectorAll('.sc'));
     var ci=cells.indexOf(t);
-    /* صفحه راست‌به‌چپ است: کلید راست یعنی حرکت به سمت راست صفحه (ستون قبلی در ترتیب سند) */
-    var ni2=e.key==='ArrowRight'?ci-1:ci+1;
-    if(cells[ni2]){e.preventDefault();cells[ni2].focus();cells[ni2].select()}
+    /* صفحه راست‌به‌چپ است: کلید راست یعنی حرکت به سمت راست صفحه (ستون قبلی) */
+    if(k==='Home')target=cells[0];
+    else if(k==='End')target=cells[cells.length-1];
+    else target=cells[ci+(k==='ArrowRight'?-1:1)];
+  }
+  if(target&&target!==t){
+    try{target.focus({preventScroll:true})}catch(er){target.focus()}
+    target.select();
+    ensureVisible(target);
   }
 });
 
@@ -2237,6 +2266,130 @@ document.addEventListener('keydown',function(e){
   else if(k==='غ'){e.preventDefault();qeKey('ab')}
 });
 setInterval(function(){if(Q&&!unlocked)qeClose(true)},800);
+
+
+/* ========== دیدنِ خانهٔ فعال در جدول بزرگ (زیر ستون‌های چسبیده نرود) ========== */
+function ensureVisible(el){
+  var tw=el.closest('.tw');if(!tw)return;
+  var th=tw.querySelector('thead'),nm=tw.querySelector('thead .nm'),av=tw.querySelector('thead .av');
+  var cr=tw.getBoundingClientRect(),er=el.getBoundingClientRect(),pad=10;
+  var top=cr.top+(th?th.getBoundingClientRect().height:0)+pad;
+  var bot=cr.bottom-pad;
+  var rgt=cr.right-(nm?nm.getBoundingClientRect().width:0)-pad;
+  var lft=cr.left+(av?av.getBoundingClientRect().width:0)+pad;
+  var dx=0,dy=0;
+  if(er.top<top)dy=er.top-top;else if(er.bottom>bot)dy=er.bottom-bot;
+  if(er.left<lft)dx=er.left-lft;else if(er.right>rgt)dx=er.right-rgt;
+  if(dy)tw.scrollTop+=dy;
+  if(dx)tw.scrollLeft+=dx;
+}
+
+/* ========== انتخاب‌گر تاریخ شمسی (ستون نمرات) ========== */
+var JMN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var JWD=['ش','ی','د','س','چ','پ','ج'];
+function j2d(jy,jm,jd){var r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-jdiv(jm,7)*(jm-7)+jd-1}
+function jMonthLen(jy,jm){return jm<=6?31:(jm<=11?30:(isLeapJalaali(jy)?30:29))}
+function todayParts(){var n=new Date(),j=d2j(g2d(n.getFullYear(),n.getMonth()+1,n.getDate()));return{y:j[0],m:j[1],d:j[2]}}
+function parseJ(v){
+  var m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/.exec(digits(v||'').trim());if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12||d<1||d>jMonthLen(y,mo))return null;
+  return{y:y,m:mo,d:d};
+}
+var JDP=null,jdpSkip=false;
+function jdpIsDate(t){return !!(t&&t.tagName==='INPUT'&&((t.classList.contains('cf')&&t.dataset.f==='date')||t.id==='ecdate'||t.classList.contains('gdate')))}
+function jdpClose(){if(JDP){if(JDP.el.parentNode)JDP.el.parentNode.removeChild(JDP.el);JDP=null}}
+function jdpPlace(){
+  if(!JDP)return;
+  var el=JDP.el,r=JDP.inp.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+  if(vw<=700){el.classList.add('sheet');return}
+  el.classList.remove('sheet');
+  var w=el.offsetWidth,h=el.offsetHeight;
+  var left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8);
+  var top=r.bottom+6;if(top+h>vh-8)top=Math.max(8,r.top-h-6);
+  el.style.left=left+'px';el.style.top=top+'px';
+}
+function jdpDraw(){
+  var P=JDP;if(!P)return;
+  var st=P.st,sel=parseJ(P.inp.value),tp=todayParts(),i,d;
+  var y0=Math.min(tp.y-10,st.y),y1=Math.max(tp.y+3,st.y);
+  var ys='',ms='';
+  for(var y=y0;y<=y1;y++)ys+='<option value="'+y+'"'+(y===st.y?' selected':'')+'>'+faDigits(y)+'</option>';
+  for(var m=1;m<=12;m++)ms+='<option value="'+m+'"'+(m===st.m?' selected':'')+'>'+JMN[m-1]+'</option>';
+  var first=(j2d(st.y,st.m,1)+2)%7,len=jMonthLen(st.y,st.m);
+  var h='<div class="jh"><button type="button" data-j="prev" title="ماه قبل" aria-label="ماه قبل">▶</button><select data-j="month" aria-label="ماه">'+ms+'</select><select data-j="year" aria-label="سال">'+ys+'</select><button type="button" data-j="next" title="ماه بعد" aria-label="ماه بعد">◀</button></div><div class="jg">';
+  for(i=0;i<7;i++)h+='<span class="jw">'+JWD[i]+'</span>';
+  for(i=0;i<first;i++)h+='<span></span>';
+  for(d=1;d<=len;d++){
+    var cl='jd';
+    if(sel&&sel.y===st.y&&sel.m===st.m&&sel.d===d)cl+=' on';
+    if(tp.y===st.y&&tp.m===st.m&&tp.d===d)cl+=' td';
+    if((first+d-1)%7===6)cl+=' fr';
+    h+='<button type="button" class="'+cl+'" data-d="'+d+'">'+faDigits(d)+'</button>';
+  }
+  h+='</div><div class="jf"><button type="button" data-j="today">امروز</button><button type="button" class="cl" data-j="clear">پاک کردن</button><button type="button" data-j="close">بستن</button></div>';
+  P.el.innerHTML=h;
+  jdpPlace();
+}
+function jdpOpen(inp){
+  if(JDP&&JDP.inp===inp)return;
+  jdpClose();
+  var v=parseJ(inp.value)||todayParts();
+  var el=document.createElement('div');
+  el.className='jdp';el.setAttribute('role','dialog');el.setAttribute('aria-label','انتخاب تاریخ شمسی');
+  JDP={el:el,inp:inp,st:{y:v.y,m:v.m}};
+  document.body.appendChild(el);
+  jdpDraw();
+  el.addEventListener('mousedown',function(e){if(e.target.tagName!=='SELECT')e.preventDefault()});
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||!JDP)return;
+    var st=JDP.st;
+    if(b.dataset.d){jdpSet(st.y+'/'+pad2(st.m)+'/'+pad2(b.dataset.d));return}
+    var a=b.dataset.j;
+    if(a==='prev'){st.m--;if(st.m<1){st.m=12;st.y--}jdpDraw()}
+    else if(a==='next'){st.m++;if(st.m>12){st.m=1;st.y++}jdpDraw()}
+    else if(a==='today'){var tp=todayParts();jdpSet(tp.y+'/'+pad2(tp.m)+'/'+pad2(tp.d))}
+    else if(a==='clear')jdpSet('');
+    else if(a==='close')jdpFinish(JDP.inp,false);
+  });
+  el.addEventListener('change',function(e){
+    var s=e.target;if(!JDP||s.tagName!=='SELECT')return;
+    if(s.dataset.j==='month')JDP.st.m=+s.value;else if(s.dataset.j==='year')JDP.st.y=+s.value;
+    jdpDraw();
+  });
+}
+function jdpSet(v){
+  if(!JDP)return;var inp=JDP.inp;
+  inp.value=v?faDigits(v):'';
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  jdpFinish(inp,true);
+}
+function jdpFinish(inp){
+  jdpClose();
+  jdpSkip=true;try{inp.focus()}catch(er){}jdpSkip=false;
+}
+document.addEventListener('focusin',function(e){
+  var t=e.target;
+  if(JDP&&!JDP.el.contains(t)&&t!==JDP.inp)jdpClose();
+  if(!jdpSkip&&jdpIsDate(t))jdpOpen(t);
+});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(jdpIsDate(t)){if(!JDP||JDP.inp!==t)jdpOpen(t);return}
+  if(JDP&&!JDP.el.contains(t))jdpClose();
+});
+document.addEventListener('input',function(e){
+  if(!JDP||e.target!==JDP.inp)return;
+  var p=parseJ(JDP.inp.value);
+  if(p){JDP.st.y=p.y;JDP.st.m=p.m;jdpDraw()}
+});
+document.addEventListener('keydown',function(e){
+  if(!JDP)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();jdpFinish(JDP.inp)}
+  else if(e.key==='Enter'&&e.target===JDP.inp){e.preventDefault();jdpFinish(JDP.inp)}
+},true);
+window.addEventListener('scroll',function(e){if(JDP&&!JDP.el.contains(e.target))jdpPlace()},true);
+window.addEventListener('resize',function(){jdpPlace()});
 
 S=loadState();
 renderLock();
