@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثبت نمره — نمایندهٔ کلاس</title>
+<script>try{var __t=localStorage.getItem('gb_theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+  --bg:#f5f6fd;--card:#ffffff;--soft:#f3f4fc;--ink:#1a1f3d;--mut:#66709a;--line:#e3e6f5;
+  --pri:#4d5bd8;--pri2:#7a5cf0;--priink:#fff;--pribg:rgba(77,91,216,.10);
+  --ok:#0b7d57;--okbg:#e0f5ec;--bad:#c2364b;--badbg:#fdeaee;--warn:#8f5b0a;--warnbg:#fdf2d9;
+  --glass:rgba(245,246,253,.80);--glow1:rgba(99,102,241,.16);--glow2:rgba(168,85,247,.10);
+  --sh:0 1px 2px rgba(35,42,110,.05),0 10px 28px -14px rgba(35,42,110,.20)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0d0f1f;--card:#161a30;--soft:#1c2140;--ink:#e8ebfa;--mut:#9aa3c7;--line:#272d4d;
+  --pri:#8f9cff;--pri2:#b39bff;--priink:#0b0e20;--pribg:rgba(143,156,255,.15);
+  --ok:#54d6a6;--okbg:#12332a;--bad:#ff8797;--badbg:#3a1b26;--warn:#f0c26b;--warnbg:#3a2f14;
+  --glass:rgba(13,15,31,.80);--glow1:rgba(99,102,241,.22);--glow2:rgba(168,85,247,.14);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d0f1f;--card:#161a30;--soft:#1c2140;--ink:#e8ebfa;--mut:#9aa3c7;--line:#272d4d;
+  --pri:#8f9cff;--pri2:#b39bff;--priink:#0b0e20;--pribg:rgba(143,156,255,.15);
+  --ok:#54d6a6;--okbg:#12332a;--bad:#ff8797;--badbg:#3a1b26;--warn:#f0c26b;--warnbg:#3a2f14;
+  --glass:rgba(13,15,31,.80);--glow1:rgba(99,102,241,.22);--glow2:rgba(168,85,247,.14);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;font-size:15px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 38% at 92% -4%,var(--glow1),transparent 72%),radial-gradient(48% 34% at 4% 0%,var(--glow2),transparent 72%)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none}
+h1,h2{margin:0}
+.sub{color:var(--mut);font-size:12.5px}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.topin{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 8px 18px -8px var(--pri)}
+.logo .ic{width:20px;height:20px}
+.bt{min-width:0}
+.bt h1{font-size:16.5px;line-height:1.4;font-weight:700}
+.bt .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+.acts{display:flex;gap:8px;flex:none}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
+.ib:hover{border-color:var(--pri)}
+.ib:active{background:var(--soft)}
+.i-sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
+:root[data-theme="dark"] .i-sun{display:block}
+:root[data-theme="dark"] .i-moon{display:none}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:12px}
+
+/* ---------- Buttons / inputs ---------- */
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;min-height:44px;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+.btn:hover{border-color:var(--pri)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--priink);border-color:transparent;font-weight:600}
+.btn.pri[disabled]{opacity:.55;cursor:default}
+.btn.sm{padding:0 12px;min-height:34px;font-size:13px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:44px;max-width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pribg)}
+select{cursor:pointer}
+#code{font-size:20px;text-align:center;letter-spacing:2px;min-height:54px;border:2px solid var(--pri)}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.row>input{flex:1;min-width:120px}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--mut);margin-bottom:10px;line-height:1.7}
+
+/* ---------- Students ---------- */
+.stu{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stu:last-child{border-bottom:0}
+.stu .nm{flex:1;font-weight:500}
+.stu .sc{width:64px;text-align:center;font-weight:700;min-height:40px;padding:0 6px}
+.stu .sc.sent{background:var(--okbg);border-color:var(--ok)}
+.abtn{flex:none;min-height:34px;padding:0 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--bad);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s}
+.abtn:hover{border-color:var(--bad)}
+.abtn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.stu.ab .nm{color:var(--bad)}
+.stu .sc.isab{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.stu .sc[disabled]{opacity:.45;cursor:not-allowed}
+.hab{color:var(--bad)}
+.disc{display:flex;align-items:center;gap:5px}
+.disc button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:17px;font-weight:700;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.disc button:hover{border-color:var(--pri)}
+.disc button.p{color:var(--ok)}.disc button.n{color:var(--bad)}
+
+/* ---------- Chips / misc ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:flex;align-items:center;gap:5px;font-size:12.5px;border-radius:999px;padding:5px 12px}
+.chip.p{background:var(--okbg);color:var(--ok)}.chip.n{background:var(--badbg);color:var(--bad)}
+.chip button{background:none;border:0;color:inherit;cursor:pointer;font-weight:700;padding:0;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;max-width:90vw;padding:10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 12px 28px -10px rgba(0,0,0,.4)}
+.empty{text-align:center;color:var(--mut);padding:30px 12px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.ttl-in{width:100%}
+.hist{display:grid;gap:10px}
+.hgrp{border-bottom:1px solid var(--line);padding-bottom:8px}
+.hgrp:last-child{border-bottom:0;padding-bottom:0}
+.hhead{font-weight:600;font-size:13px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hwhen{font-weight:400;color:var(--mut);font-size:12px}
+.hrow{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:13px;color:var(--mut)}
+.hrow b{color:var(--ink)}
+.hp{color:var(--ok)}.hn{color:var(--bad)}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding-top:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ========== تنظیمات (همان آدرسی که در فایل معلم و دانش‌آموز هست) ==========
+   این فایل هرگز نباید رمز معلم (API_SECRET) را داشته باشد. */
+var API_URL='https://script.google.com/macros/s/AKfycbyBw54s1Ls5jOlnAwVvrXtv6Xkt5WxijT4eEYIJ2O5VIu6R_fVKFbcxGSC6c2v8uHbXmQ/exec';
+/* ============================================================================ */
+
+var $app=document.getElementById('app'),$toast=document.getElementById('toast');
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function digits(s){return String(s==null?'':s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+function toNum(s){return digits(s).replace(/[٫,،]/g,'.').trim()}
+function fmt(n){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:2,useGrouping:false})}
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3)}
+function toast(m){$toast.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(function(){$toast.innerHTML=''},2800)}
+function isAbsTok(v){return /^[\s\u200c]*غ/.test(String(v==null?'':v))}
+function parseScore(v){var s=toNum(v);if(s==='')return{v:null};var n=Number(s);if(isNaN(n)||n<0||n>20)return{bad:true};return{v:n}}
+async function sha256b64(s){
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(s)));
+  var a=new Uint8Array(buf),str='';for(var i=0;i<a.length;i++)str+=String.fromCharCode(a[i]);
+  return btoa(str);
+}
+
+var CODEK='gb_entry_code';
+var gtitle='',batch=null,lastMsg='',hist=[],curCode='';
+function histKey(){return 'gb_entry_hist_'+(curCode||'')}
+function loadHist(){try{var raw=LS.get(histKey());var arr=raw?JSON.parse(raw):[];return Array.isArray(arr)?arr:[]}catch(e){return []}}
+function saveHist(){try{LS.set(histKey(),JSON.stringify(hist))}catch(e){}}
+var ABS_MARK='@@ABS@@';
+var roster=null,token=null,busy=false,queue=[],draft={},absent={}; /* queue: pending disc marks not یet sent; draft: typed-but-unsent scores by sid */
+
+/* ---------- تقویم شمسی (جلالی) — فقط تبدیل میلادی به شمسی برای پیش‌فرض «امروز» لازم است ---------- */
+var JMON=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function jdiv(a,b){return Math.trunc(a/b)}
+function jmod(a,b){return a-Math.trunc(a/b)*b}
+function g2d(gy,gm,gd){
+  var d=jdiv((gy+jdiv(gm-8,6)+100100)*1461,4)+jdiv(153*jmod(gm+9,12)+2,5)+gd-34840408;
+  d=d-jdiv(jdiv(gy+100100+jdiv(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  var j=4*jdn+139361631;
+  j=j+jdiv(jdiv(4*jdn+183187720,146097)*3,4)*4-3908;
+  var i=jdiv(jmod(j,1461),4)*5+308;
+  var gd=jdiv(jmod(i,153),5)+1;
+  var gm=jmod(jdiv(i,153),12)+1;
+  var gy=jdiv(j,1461)-100100+jdiv(8-gm,6);
+  return[gy,gm,gd];
+}
+function jalCal(jy){
+  var breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  var bl=breaks.length,gy=jy+621,leapJ=-14,jp=breaks[0],jm,jump,leap,n,i;
+  if(jy<jp||jy>=breaks[bl-1])throw new Error('range');
+  for(i=1;i<bl;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;leapJ+=jdiv(jump,33)*8+jdiv(jmod(jump,33),4);jp=jm}
+  n=jy-jp;
+  leapJ+=jdiv(n,33)*8+jdiv(jmod(n,33)+3,4);
+  if(jmod(jump,33)===4&&jump-n===4)leapJ+=1;
+  var leapG=jdiv(gy,4)-jdiv((jdiv(gy,100)+1)*3,4)-150;
+  var march=20+leapJ-leapG;
+  if(jump-n<6)n=n-jump+jdiv(jump,33)*33;
+  leap=jmod(jmod(n+1,33)-1,4);
+  if(leap===-1)leap=4;
+  return{leap:leap,gy:gy,march:march};
+}
+function isLeapJalaali(jy){try{return jalCal(jy).leap===0}catch(e){return false}}
+function d2j(jdn){
+  var gy=d2g(jdn)[0],jy=gy-621,r=jalCal(jy),jdn1f=g2d(r.gy,3,r.march);
+  var jd,jm,k=jdn-jdn1f;
+  if(k>=0){
+    if(k<=185){jm=1+jdiv(k,31);jd=jmod(k,31)+1;return[jy,jm,jd]}
+    else k-=186;
+  }else{jy-=1;k+=179;if(isLeapJalaali(jy))k+=1}
+  jm=7+jdiv(k,30);jd=jmod(k,30)+1;
+  return[jy,jm,jd];
+}
+function toJalaali(gy,gm,gd){return d2j(g2d(gy,gm,gd))}
+function jDaysInMonth(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;return isLeapJalaali(jy)?30:29}
+function pad2(n){n=String(n);return n.length<2?'0'+n:n}
+var __now=new Date(),__tj=toJalaali(__now.getFullYear(),__now.getMonth()+1,__now.getDate());
+var jY=__tj[0],jM=__tj[1],jD=__tj[2];
+function jDateStr(){return jY+'/'+pad2(jM)+'/'+pad2(jD)}
+function jDatePicker(){
+  var nDays=jDaysInMonth(jY,jM);if(jD>nDays)jD=nDays;
+  var od='';for(var d=1;d<=nDays;d++)od+='<option value="'+d+'"'+(d===jD?' selected':'')+'>'+fmt(d)+'</option>';
+  var om='';JMON.forEach(function(nm,i){var v=i+1;om+='<option value="'+v+'"'+(v===jM?' selected':'')+'>'+nm+'</option>'});
+  var oy='',by=__tj[0];for(var y=by-3;y<=by+1;y++)oy+='<option value="'+y+'"'+(y===jY?' selected':'')+'>'+fmt(y)+'</option>';
+  return '<div class="row" style="margin-top:4px;gap:6px;flex-wrap:nowrap">'+
+    '<select id="jd" style="flex:1;min-width:0">'+od+'</select>'+
+    '<select id="jm" style="flex:1.6;min-width:0">'+om+'</select>'+
+    '<select id="jy" style="flex:1;min-width:0">'+oy+'</select>'+
+    '</div>';
+}
+
+/* ---------- آیکن‌ها ---------- */
+var ICO={
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICO[n]+'</svg>'}
+function toggleTheme(){
+  var el=document.documentElement,t=el.getAttribute('data-theme');
+  var dark=t?t==='dark':!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var nx=dark?'light':'dark';el.setAttribute('data-theme',nx);LS.set('gb_theme',nx);
+}
+
+function head(title){
+  return '<header class="top"><div class="topin"><div class="brand"><span class="logo">'+ic('pen')+'</span><div class="bt"><h1>ثبت نمره</h1><span class="sub">'+esc(title||'نمایندهٔ کلاس')+'</span></div></div>'+
+    '<div class="acts"><button class="ib" data-act="theme" aria-label="تغییر حالت روشن و تاریک" title="حالت روشن / تاریک"><span class="i-moon">'+ic('moon')+'</span><span class="i-sun">'+ic('sun')+'</span></button>'+
+    (roster?'<button class="ib" data-act="logout" aria-label="خروج" title="خروج">'+ic('logout')+'</button>':'')+
+    '</div></div></header>';
+}
+function loginCard(err){
+  return '<section class="card"><div class="lk" style="width:52px;height:52px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2))">'+ic('lock')+'</div>'+
+    '<h2 style="text-align:center">ورود نماینده</h2><div class="sub" style="text-align:center">کدی که معلم به شما داده وارد کنید.</div>'+
+    '<input id="code" inputmode="numeric" autocomplete="off" style="width:100%;margin-top:10px" placeholder="کد کلاس">'+
+    '<div class="row" style="justify-content:center"><button class="btn pri" id="go" data-act="login" style="min-width:60%">ورود</button></div>'+
+    '<div class="err">'+(err||'')+'</div></section>';
+}
+function render(err){
+  if(busy){$app.innerHTML=head()+'<main class="wrap"><div class="card empty">در حال بارگذاری…</div></main>';return}
+  if(!roster){$app.innerHTML=head()+'<main class="wrap">'+loginCard(err)+'</main>';var i=document.getElementById('code');if(i)i.focus();return}
+  var h='<main class="wrap">';
+  h+='<div class="note">هر وقت نمره‌ای داشتید: اول یک عنوان برای نمره بنویسید، بعد نمرهٔ هر دانش‌آموز را (بین ۰ تا ۲۰) وارد کنید و در آخر «ارسال» را بزنید. مثبت/منفی نیازی به عنوان ندارد. اگر دانش‌آموزی امروز غایب است، به‌جای نمره حرف «غ» را بنویسید (یا دکمهٔ «غایب» کنار نامش را بزنید) (برای تاریخ دیگر، همان تاریخ بالا را تغییر دهید) و «ارسال» را بزنید. هر چند بار که لازم بود می‌توانید ارسال کنید.</div>';
+  h+='<div class="card"><h2>عنوان نمره</h2><input id="ttl" class="ttl-in" maxlength="60" placeholder="عنوان نقاشی یا خوشنویسی" value="'+esc(gtitle)+'"><div class="sub" style="margin-top:8px">تاریخ انجام (تقویم شمسی)</div>'+jDatePicker()+'<div class="sub" style="margin-top:6px">این عنوان و تاریخ برای همهٔ نمره‌هایی که همین‌بار ارسال می‌کنید ثبت می‌شود. برای نمرهٔ دیگر با عنوان و تاریخ دیگر، بعد از ارسال مقادیر جدید وارد کنید.</div></div>';
+  h+='<div class="card"><div id="stulist">';
+  roster.students.forEach(function(s){
+    var isA=!!absent[s.id];
+    h+='<div class="stu'+(isA?' ab':'')+'" data-sid="'+esc(s.id)+'"><span class="nm">'+esc(s.name)+'</span>'+
+      '<button class="abtn'+(isA?' on':'')+'" data-act="ab" data-sid="'+esc(s.id)+'" aria-pressed="'+(isA?'true':'false')+'" title="ثبت غیبت">'+(isA?'✓ غایب':'غایب')+'</button>'+
+      '<div class="disc"><button class="n" data-act="dm" data-sid="'+esc(s.id)+'" data-nm="'+esc(s.name)+'">−</button>'+
+      '<button class="p" data-act="dp" data-sid="'+esc(s.id)+'" data-nm="'+esc(s.name)+'">+</button></div>'+
+      '<input class="sc'+(!isA&&isAbsTok(draft[s.id])?' isab':'')+'" inputmode="text" data-sid="'+esc(s.id)+'" placeholder="'+(isA?'غایب':'نمره / غ')+'" value="'+esc(isA?'':(draft[s.id]||''))+'"'+(isA?' disabled':'')+'>'+
+      '</div>';
+  });
+  h+='</div></div>';
+  if(queue.length){
+    h+='<div class="lbl sub">موارد مثبت/منفی در صف ارسال:</div><div class="chips">';
+    queue.forEach(function(q,i){h+='<span class="chip '+(q.value>0?'p':'n')+'">'+esc(q.name)+' '+(q.value>0?'+۱':'−۱')+(q.note?' («'+esc(q.note)+'»)':'')+' <button data-act="qdel" data-i="'+i+'">✕</button></span>'});
+    h+='</div>';
+  }
+  h+='<div class="row"><button class="btn pri" id="sendbtn" data-act="send" style="min-width:100%;min-height:48px;font-size:16px">📤 ارسال نمرات و موارد</button></div>';
+  h+='<div class="sub" id="sendstat" style="text-align:center;min-height:18px">'+esc(lastMsg)+'</div>';
+  if(hist.length){
+    h+='<div class="card" style="margin-top:10px"><h2>نمره‌ها و موارد ارسال‌شده</h2><div class="hist">';
+    hist.forEach(function(x){
+      var head=[];
+      if(x.title)head.push(esc(x.title));
+      if(x.date)head.push(esc(x.date));
+      h+='<div class="hgrp"><div class="hhead">'+(head.length?head.join(' — '):'مثبت/منفی')+
+        ' <span class="hwhen">'+esc(new Date(x.ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}))+'</span></div>';
+      (x.items||[]).forEach(function(it){
+        if(it.kind==='score'){
+          h+='<div class="hrow"><span>'+esc(it.name)+'</span><b>'+fmt(it.value)+'</b></div>';
+        }else if(it.kind==='absent'){
+          h+='<div class="hrow"><span>'+esc(it.name)+'</span><span class="hab">غایب</span></div>';
+        }else{
+          h+='<div class="hrow"><span>'+esc(it.name)+'</span><span class="'+(it.value>0?'hp':'hn')+'">'+(it.value>0?'+۱':'−۱')+(it.note?' («'+esc(it.note)+'»)':'')+'</span></div>';
+        }
+      });
+      h+='</div>';
+    });
+    h+='</div></div>';
+  }
+  h+='<div class="foot">ثبت نمره — نمایندهٔ کلاس</div></main>';
+  $app.innerHTML=head(roster.className)+h;
+}
+async function doLogin(){
+  var i=document.getElementById('code'),b=document.getElementById('go');if(!i||!i.value.trim())return;
+  var code=digits(i.value).replace(/[\u200e\u200f]/g,'').replace(/\s+/g,'').trim();
+  b.disabled=true;b.textContent='در حال بررسی…';busy=true;render();
+  try{
+    var tk=await sha256b64(code);
+    var resp=await fetch(API_URL+'?token='+encodeURIComponent(tk)+'&t='+Date.now());
+    var data=await resp.json().catch(function(){return null});
+    busy=false;
+    if(data&&data.ok&&data.students&&data.students.length){
+      roster=data;token=tk;curCode=code;LS.set(CODEK,code);queue=[];draft={};absent={};hist=loadHist();render();
+    }else{
+      render('کد اشتباه است یا هنوز از طرف معلم منتشر نشده.');
+    }
+  }catch(e){busy=false;render('اتصال برقرار نشد؛ اینترنت را بررسی کنید.')}
+}
+function logout(){roster=null;token=null;queue=[];draft={};absent={};gtitle='';batch=null;lastMsg='';hist=[];curCode='';LS.del(CODEK);render()}
+async function doSend(){
+  var inputs=Array.prototype.slice.call(document.querySelectorAll('.sc:not([disabled])'));
+  var entries=[],badCount=0,absTyped={};
+  inputs.forEach(function(inp){
+    var v=inp.value;if(v==null||v.trim()==='')return;
+    if(isAbsTok(v)){absTyped[inp.dataset.sid]=true;return}
+    var r=parseScore(v);
+    if(r.bad){inp.style.borderColor='var(--bad)';badCount++;return}
+    if(r.v===null)return;
+    var row=inp.closest('.stu'),name=row?row.querySelector('.nm').textContent:'';
+    entries.push({sid:inp.dataset.sid,name:name,kind:'score',value:r.v});
+  });
+  queue.forEach(function(q){entries.push({sid:q.sid,name:q.name,kind:'disc',value:q.value,note:q.note})});
+  var absAll={};Object.keys(absent).forEach(function(k){if(absent[k])absAll[k]=true});Object.keys(absTyped).forEach(function(k){absAll[k]=true});
+  Object.keys(absAll).forEach(function(sid){var rs=roster.students.find(function(x){return x.id===sid});if(!rs)return;
+    entries.push({sid:sid,name:rs.name,kind:'disc',value:0,note:ABS_MARK+jDateStr()});
+  });
+  if(badCount){toast('نمره باید عددی بین ۰ تا ۲۰ باشد؛ موارد قرمز را اصلاح کنید');return}
+  if(!entries.length){toast('چیزی برای ارسال وارد نشده');return}
+  var hasScore=entries.some(function(en){return en.kind==='score'});
+  var absDt=jDateStr();
+  var ttl=gtitle.trim(),dt=jDateStr();
+  if(hasScore&&!ttl){var ti=document.getElementById('ttl');if(ti){ti.style.borderColor='var(--bad)';ti.focus()}toast('برای نمره‌ها یک عنوان بنویسید');return}
+  if(hasScore){
+    batch=batch||uid();
+    var meta=JSON.stringify({t:ttl,d:dt,b:batch});
+    entries.forEach(function(en){if(en.kind==='score'){en.title=ttl;en.date=dt;en.batch=batch;en.note=meta}});
+  }
+  var btn=document.getElementById('sendbtn'),stat=document.getElementById('sendstat');
+  btn.disabled=true;stat.textContent='در حال ارسال…';
+  try{
+    var resp=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'submit',token:token,entries:entries})});
+    var data=await resp.json().catch(function(){return null});
+    if(!data||!data.ok)throw new Error((data&&data.error)||'خطا در ارسال');
+    var nsc=entries.filter(function(en){return en.kind==='score'}).length;
+    hist.unshift({title:ttl,date:(hasScore||entries.some(function(en){return String(en.note||'').indexOf(ABS_MARK)===0}))?absDt:'',ts:new Date().toISOString(),items:entries.map(function(en){var ia=en.kind==='disc'&&String(en.note||'').indexOf(ABS_MARK)===0;return ia?{name:en.name,kind:'absent',value:0,note:''}:{name:en.name,kind:en.kind,value:en.value,note:en.kind==='disc'?en.note:''}})});
+    hist=hist.slice(0,30);saveHist();
+    lastMsg='ارسال شد ✓ — برای نمرهٔ بعدی عنوان و نمرات جدید را وارد کنید.';
+    draft={};queue=[];absent={};gtitle='';batch=null;
+    render();toast('ارسال شد');
+    return;
+  }catch(e){stat.textContent='خطا: '+(e&&e.message?e.message:'اتصال برقرار نشد')}
+  btn.disabled=false;
+}
+$app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='login')doLogin();
+  else if(a==='logout')logout();
+  else if(a==='theme')toggleTheme();
+  else if(a==='send')doSend();
+  else if(a==='dp'){queue.push({sid:b.dataset.sid,name:b.dataset.nm,value:1,note:(window.prompt('علت (اختیاری):','')||'')});render()}
+  else if(a==='dm'){queue.push({sid:b.dataset.sid,name:b.dataset.nm,value:-1,note:(window.prompt('علت (اختیاری):','')||'')});render()}
+  else if(a==='ab'){var sd=b.dataset.sid;if(absent[sd])delete absent[sd];else absent[sd]=true;render()}
+  else if(a==='qdel'){queue.splice(Number(b.dataset.i),1);render()}
+});
+$app.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();doLogin();return}
+  if(e.key==='Enter'&&e.target.id==='ttl'){e.preventDefault();var f0=document.querySelector('.sc:not([disabled])');if(f0)f0.focus();return}
+  if(e.target.classList.contains('sc')){
+    if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='Down'){
+      e.preventDefault();
+      var inputs=Array.prototype.slice.call(document.querySelectorAll('.sc:not([disabled])'));
+      var idx=inputs.indexOf(e.target);
+      if(idx>-1&&idx<inputs.length-1){inputs[idx+1].focus();inputs[idx+1].select()}
+    }else if(e.key==='ArrowUp'||e.key==='Up'){
+      e.preventDefault();
+      var inputs2=Array.prototype.slice.call(document.querySelectorAll('.sc:not([disabled])'));
+      var idx2=inputs2.indexOf(e.target);
+      if(idx2>0){inputs2[idx2-1].focus();inputs2[idx2-1].select()}
+    }
+  }
+});
+$app.addEventListener('input',function(e){
+  if(e.target.classList.contains('sc')){e.target.classList.remove('sent');e.target.style.borderColor='';draft[e.target.dataset.sid]=e.target.value;e.target.classList.toggle('isab',isAbsTok(e.target.value))}
+  else if(e.target.id==='code'){var v2=digits(e.target.value);if(v2!==e.target.value)e.target.value=v2}
+  else if(e.target.id==='ttl'){gtitle=e.target.value;e.target.style.borderColor=''}
+  else if(e.target.id==='jd'){jD=Number(e.target.value)||jD}
+  else if(e.target.id==='jm'){jM=Number(e.target.value)||jM;render()}
+  else if(e.target.id==='jy'){jY=Number(e.target.value)||jY;render()}
+});
+
+/* اگر کد از قبل ذخیره شده، خودکار وارد شو */
+(async function autoLogin(){
+  var saved=LS.get(CODEK);
+  if(!saved){render();return}
+  busy=true;render();
+  try{
+    var tk=await sha256b64(saved);
+    var resp=await fetch(API_URL+'?token='+encodeURIComponent(tk)+'&t='+Date.now());
+    var data=await resp.json().catch(function(){return null});
+    busy=false;
+    if(data&&data.ok&&data.students&&data.students.length){roster=data;token=tk;curCode=saved;hist=loadHist();render()}
+    else{LS.del(CODEK);render()}
+  }catch(e){busy=false;render()}
+})();
+
+})();
+</script>
+</body>
+</html>

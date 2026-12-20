@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نمرات درس فرهنگ و هنر مدرسه شاهد</title>
+<script>try{var __t=localStorage.getItem('gb_theme');if(__t==='dark'||__t==='light')document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{color-scheme:light;
+  --bg:#f5f6fd;--card:#ffffff;--soft:#f3f4fc;--ink:#1a1f3d;--mut:#66709a;--line:#e3e6f5;
+  --pri:#4d5bd8;--pri2:#7a5cf0;--priink:#fff;--pribg:rgba(77,91,216,.10);
+  --ok:#0b7d57;--okbg:#e0f5ec;--bad:#c2364b;--badbg:#fdeaee;--warn:#8f5b0a;--warnbg:#fdf2d9;
+  --glass:rgba(245,246,253,.80);--glow1:rgba(99,102,241,.16);--glow2:rgba(168,85,247,.10);
+  --sh:0 1px 2px rgba(35,42,110,.05),0 10px 28px -14px rgba(35,42,110,.20)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0d0f1f;--card:#161a30;--soft:#1c2140;--ink:#e8ebfa;--mut:#9aa3c7;--line:#272d4d;
+  --pri:#8f9cff;--pri2:#b39bff;--priink:#0b0e20;--pribg:rgba(143,156,255,.15);
+  --ok:#54d6a6;--okbg:#12332a;--bad:#ff8797;--badbg:#3a1b26;--warn:#f0c26b;--warnbg:#3a2f14;
+  --glass:rgba(13,15,31,.80);--glow1:rgba(99,102,241,.22);--glow2:rgba(168,85,247,.14);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0d0f1f;--card:#161a30;--soft:#1c2140;--ink:#e8ebfa;--mut:#9aa3c7;--line:#272d4d;
+  --pri:#8f9cff;--pri2:#b39bff;--priink:#0b0e20;--pribg:rgba(143,156,255,.15);
+  --ok:#54d6a6;--okbg:#12332a;--bad:#ff8797;--badbg:#3a1b26;--warn:#f0c26b;--warnbg:#3a2f14;
+  --glass:rgba(13,15,31,.80);--glow1:rgba(99,102,241,.22);--glow2:rgba(168,85,247,.14);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;font-size:15px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 38% at 92% -4%,var(--glow1),transparent 72%),radial-gradient(48% 34% at 4% 0%,var(--glow2),transparent 72%)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub{color:var(--mut);font-size:13px}
+h1,h2,h3,p{margin:0}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.topin{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 8px 18px -8px var(--pri)}
+.logo .ic{width:22px;height:22px}
+.bt{min-width:0}
+.bt h1{font-size:17px;line-height:1.4;font-weight:700}
+.bt .hi{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.acts{display:flex;gap:8px;flex:none}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
+.ib:hover{border-color:var(--pri)}
+.ib:active{background:var(--soft)}
+.i-sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
+:root[data-theme="dark"] .i-sun{display:block}
+:root[data-theme="dark"] .i-moon{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+.btn:hover{border-color:var(--pri)}
+.btn:active{transform:scale(.98)}
+.btn.pri{border-color:transparent;color:var(--priink);font-weight:600;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.btn.pri[disabled]{opacity:.6;cursor:default}
+.btn.big{width:100%;min-height:50px;font-size:16px}
+.btn.out{padding:0 14px}
+@media(max-width:479px){.btn.out{width:44px;padding:0}.btn.out span{display:none}}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px;overflow-x:clip}
+.wrap>*{min-width:0}
+.wrap.narrow{max-width:480px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh);transition:border-color .25s}
+.card:hover{border-color:color-mix(in srgb,var(--pri) 30%,var(--line))}
+.rise{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .ci{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:var(--pribg)}
+.sh h3{font-size:16.5px;font-weight:700;line-height:1.4}
+.sh .sub{line-height:1.5}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;border-radius:26px;background:linear-gradient(135deg,var(--card) 30%,var(--soft));}
+.hero::before{content:"";position:absolute;left:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,var(--glow1),transparent);pointer-events:none}
+.hero>*{position:relative}
+.hero .tx{min-width:0;display:grid;gap:8px;justify-items:start}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--pribg);color:var(--pri);font-size:13px;font-weight:600}
+.hero h2{font-size:19px;line-height:1.5;font-weight:700}
+.eq{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut)}
+.eq b{color:var(--ink)}
+.eq .p b{color:var(--ok)}.eq .n b{color:var(--bad)}
+.ringw{flex:none;text-align:center}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{width:100%;height:100%;display:block}
+.rt{fill:none;stroke:var(--line);stroke-width:10}
+.rp{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.rc b{font-size:28px;font-weight:700}
+.rc span{font-size:12px;color:var(--mut)}
+.rl{margin-top:4px;font-size:13px;color:var(--mut)}
+@media(max-width:479px){.hero{padding:18px}.ring{width:98px;height:98px}.rc b{font-size:22px}.hero h2{font-size:16.5px}}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sumrow{display:grid;gap:14px}
+@media(min-width:900px){.sumrow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.sumrow .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{padding:14px 14px 12px;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
+.stat .k{font-size:13px;color:var(--mut);line-height:1.5}
+.stat .v{margin-top:4px;font-size:28px;font-weight:700;line-height:1.25}
+.stat .v small{font-size:12px;font-weight:400;color:var(--mut);margin-inline-start:4px}
+@media(max-width:479px){.stat{padding:12px 10px}.stat .v{font-size:22px}.stat .k{font-size:12px}.stat .v small{display:block;margin:0}}
+
+/* ---------- Chart ---------- */
+.chartbox{position:relative;width:100%;min-height:236px}
+.chsvg{display:block;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ax{font-size:11px;fill:var(--mut)}
+.gr{stroke:var(--line);stroke-width:1}
+.g10{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 5;opacity:.55}
+.ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.ar{stroke:none}
+.dot{fill:var(--card);stroke:var(--pri);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform .18s ease,fill .18s}
+.pt.on .dot{transform:scale(1.5);fill:var(--pri)}
+.pt .hit{fill:transparent}
+.guide{stroke:var(--pri);stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .15s}
+.anim .ln{animation:draw 1.1s .15s cubic-bezier(.4,0,.2,1) both}
+.anim .ar{animation:fadein .9s .5s ease both}
+.anim .pt{animation:fadein .4s ease both;animation-delay:calc(.3s + var(--k)*.08s)}
+.tip{position:absolute;z-index:3;pointer-events:none;max-width:220px;padding:8px 12px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.tip[hidden]{display:none}
+.tip b{display:block;font-weight:600}
+.tip .r{display:block;opacity:.75;font-size:12px}
+.tip .s{display:block;margin-top:2px;font-size:15px;font-weight:700}
+.tip .s small{font-size:11.5px;font-weight:400;opacity:.8}
+.cfoot{margin-top:6px;font-size:12.5px;color:var(--mut)}
+.trend{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--tb);color:var(--tc)}
+.trend .ti{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--tc)}
+.trend b{display:block;font-size:14.5px;line-height:1.5}
+.trend span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink);opacity:.85}
+.tr-up{--tc:var(--ok);--tb:var(--okbg)}
+.tr-flat{--tc:var(--pri);--tb:var(--pribg)}
+.tr-down{--tc:var(--warn);--tb:var(--warnbg)}
+.tr-na{--tc:var(--mut);--tb:var(--soft)}
+
+/* ---------- Scores ---------- */
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two.d2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 12px}
+.fc{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;transition:background .2s,border-color .2s}
+.fc:hover{border-color:var(--pri)}
+.fc.on{background:var(--pri);border-color:var(--pri);color:var(--priink);font-weight:600}
+.sl{display:grid;gap:10px}
+.sc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--soft);border:1px solid transparent;transition:border-color .2s,background .2s}
+.sc:hover{background:var(--card);border-color:var(--line)}
+.sc .no{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line)}
+.sc .st b{display:block;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.sc .rs{display:block;color:var(--mut);font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.pw{display:flex;align-items:center;gap:10px;margin-top:8px}
+.pb{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.pb i{display:block;height:100%;width:0;border-radius:99px;background:var(--tc);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.pp{font-size:12px;color:var(--mut);min-width:40px;text-align:end}
+.sv2{text-align:center;min-width:70px}
+.sv2 b{display:block;font-size:23px;line-height:1.2;font-weight:700}
+.sv2 small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+.pill{display:inline-block;margin-top:5px;font-style:normal;font-size:11.5px;line-height:1.6;padding:0 10px;border-radius:999px;background:var(--tb);color:var(--tc);white-space:nowrap}
+.t-top{--tc:var(--ok);--tb:var(--okbg)}
+.t-good{--tc:var(--pri);--tb:var(--pribg)}
+.t-mid{--tc:var(--warn);--tb:var(--warnbg)}
+.t-low{--tc:var(--bad);--tb:var(--badbg)}
+@media(max-width:379px){.sc{gap:8px;padding:10px}.sv2{min-width:58px}}
+
+/* ---------- Discipline ---------- */
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dn>div{padding:12px;border-radius:16px;text-align:center}
+.dn b{display:block;font-size:26px;line-height:1.3}
+.dn span{font-size:13px}
+.dn .p{background:var(--okbg);color:var(--ok)}
+.dn .n{background:var(--badbg);color:var(--bad)}
+.db{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);margin:12px 0 14px}
+.db i{display:block;height:100%}
+.db .p{background:var(--ok)}.db .n{background:var(--bad)}
+.dl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.de{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.6}
+.de .tg{flex:none;min-width:36px;text-align:center;font-weight:700;font-size:13px;padding:1px 6px;border-radius:9px}
+.de.p .tg{background:var(--okbg);color:var(--ok)}
+.de.n .tg{background:var(--badbg);color:var(--bad)}
+.de .nt{overflow-wrap:anywhere}
+.de .nt.e{color:var(--mut)}
+
+/* ---------- Class rank strip ---------- */
+.dg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.dg>*{min-width:0}
+.g-top,.g-rest{display:grid;gap:14px;align-content:start}
+.g-top>*,.g-rest>*{min-width:0}
+.wrap.wide{max-width:1280px}
+body.wide .topin{max-width:1280px}
+@media(min-width:1100px){
+  .dg.hasrk{grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"top rk" "rest rk"}
+  .dg.hasrk>.g-top{grid-area:top}.dg.hasrk>.g-rest{grid-area:rest}
+  .dg.hasrk>.rk{grid-area:rk;position:sticky;top:78px;align-self:start}
+}
+@media(min-width:1100px) and (max-width:1279px){
+  .hasrk .sumrow{grid-template-columns:minmax(0,1fr)}
+  .hasrk .two.d2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1099px){.dg.hasrk>.rk{order:3}}
+.rk{padding:16px}
+.rkme{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--pribg);border:1px solid color-mix(in srgb,var(--pri) 35%,var(--line));margin-bottom:12px}
+.rkme .rkn{flex:none;min-width:58px;height:58px;padding:0 8px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--priink);background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 8px 18px -10px var(--pri)}
+.rkme .rkn.na{font-size:22px;background:var(--soft);color:var(--mut);box-shadow:none}
+.rkme b{display:block;font-size:14.5px;line-height:1.5}
+.rkme span{display:block;font-size:13px;color:var(--mut);line-height:1.6}
+.rkl{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:min(60vh,460px);overflow-y:auto;position:relative;overscroll-behavior:contain}
+.rw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--soft);border:1px solid transparent;font-size:14px;line-height:1.5}
+.rw .rn{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line)}
+.rw.m1 .rn,.rw.m2 .rn,.rw.m3 .rn{font-size:16px;background:var(--warnbg);border-color:transparent}
+.rw .rnm{flex:1;min-width:0;overflow-wrap:anywhere}
+.rw.me{background:var(--pribg);border-color:var(--pri);font-weight:700}
+.rw.me .rn{background:var(--pri);color:var(--priink);border-color:transparent}
+.rw .you{flex:none;font-style:normal;font-size:11.5px;line-height:1.7;padding:0 9px;border-radius:999px;background:var(--pri);color:var(--priink)}
+.rw.nr{opacity:.7}
+.rw .rav{flex:none;min-width:42px;text-align:center;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.rw .rav.na{color:var(--mut);font-weight:400}
+.rw.me .rav{background:var(--pri);color:var(--priink);border-color:transparent}
+.pod{display:grid;gap:6px;margin-bottom:12px;padding:10px;border-radius:16px;background:var(--warnbg)}
+.podt{font-size:13px;font-weight:700;color:var(--warn)}
+.pr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:var(--card);font-size:14px}
+.pr.me{border:1px solid var(--pri);background:var(--pribg)}
+.pr .pm{flex:none;font-size:20px;line-height:1}
+.pr .pn{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pr .pa{flex:none;font-size:14px}
+.rkf{margin-top:10px;font-size:12px;color:var(--mut);line-height:1.7}
+
+/* ---------- States ---------- */
+.empty,.errc{text-align:center;padding:34px 20px}
+.empty .em{font-size:44px;line-height:1.2}
+.empty h3,.errc h2{margin-top:10px;font-size:17px;font-weight:700}
+.empty p,.errc p{margin:6px auto 0;max-width:340px;color:var(--mut);font-size:14px}
+.errc .ei{width:56px;height:56px;margin:0 auto;border-radius:18px;display:grid;place-items:center;background:var(--badbg);color:var(--bad)}
+.errc .ei .ic{width:28px;height:28px}
+.errc .btn{margin-top:18px;min-width:160px}
+.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--warnbg);color:var(--warn);font-size:13.5px}
+.alert .btn{min-height:38px;padding:0 14px;font-size:13.5px;background:var(--card);color:var(--ink)}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13.5px;color:var(--mut);line-height:1.7}
+
+/* ---------- Login / picker ---------- */
+.auth{padding:26px 22px;display:grid;gap:12px;text-align:center;justify-items:stretch}
+.auth .lk{width:56px;height:56px;margin:0 auto;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 12px 22px -12px var(--pri)}
+.auth .lk .ic{width:26px;height:26px}
+.auth h2{font-size:19px;font-weight:700}
+.auth .lbl{text-align:start;font-size:13px;color:var(--mut);margin-top:4px}
+input,select{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pribg)}
+#code{font-size:22px;text-align:center;letter-spacing:3px;min-height:56px;border:2px solid var(--pri)}
+.err{min-height:22px;color:var(--bad);font-size:13.5px}
+.list{display:grid;gap:8px;text-align:start}
+.list button{min-height:48px;padding:8px 14px;text-align:start;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
+.list button:hover{border-color:var(--pri);background:var(--soft)}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding-top:6px}
+
+/* ---------- Skeleton ---------- */
+.sk{border-radius:22px;background:linear-gradient(90deg,var(--soft) 30%,var(--line) 50%,var(--soft) 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.hero-sk{height:160px}.s-sk{height:92px;border-radius:20px}.ch-sk{height:340px}.l-sk{height:220px}.auth-sk{height:300px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;max-width:90vw;padding:10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 12px 28px -10px rgba(0,0,0,.4);animation:rise .3s ease both}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/*CRYPTO*/
+var TE=new TextEncoder(),TD=new TextDecoder();
+function b64e(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function b64d(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function deriveKey(code,salt,usage){
+  var base=await crypto.subtle.importKey('raw',TE.encode(String(code)),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,usage);
+}
+async function encryptRec(code,obj){
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var key=await deriveKey(code,salt,['encrypt']);
+  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,TE.encode(JSON.stringify(obj)));
+  return{s:b64e(salt),i:b64e(iv),c:b64e(ct)};
+}
+async function decryptRec(code,e){
+  var key=await deriveKey(code,b64d(e.s),['decrypt']);
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(e.i)},key,b64d(e.c));
+  return JSON.parse(TD.decode(pt));
+}
+async function idxOf(code,gs){
+  var base=await crypto.subtle.importKey('raw',TE.encode('idx:'+String(code)),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(gs),iterations:100000,hash:'SHA-256'},base,96);
+  return b64e(bits);
+}
+/*ENDCRYPTO*/
+
+var $app=document.getElementById('app');
+var D=null,rec=null,busy=false,sel={c:null,s:null};
+var LOADFAIL=false,sortKey='order',CH=null,VIEW=null,toastT=null;
+
+/* ========== تنظیمات (فقط یک‌بار) ==========
+   دقیقاً همان آدرس Web App که در فایل نسخهٔ معلم گذاشتید را اینجا هم
+   بگذارید (بدون رمز — این فایل هرگز رمز را نباید داشته باشد). */
+var API_URL='https://script.google.com/macros/s/AKfycbyBw54s1Ls5jOlnAwVvrXtv6Xkt5WxijT4eEYIJ2O5VIu6R_fVKFbcxGSC6c2v8uHbXmQ/exec';
+/* آدرس Cloudflare Worker (اختیاری). اگر خالی بماند، فقط از آدرس بالا استفاده می‌شود.
+   اگر پر شود، ابتدا از Worker و در صورت خطا از آدرس بالا خوانده می‌شود. */
+var WORKER_URL='https://gradebook.hazratimahmoud71.workers.dev';
+/* =========================================== */
+
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function digits(s){return String(s==null?'':s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+function nrm(s){return digits(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
+function fmt(n){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:2,useGrouping:false})}
+function fdate(iso){try{return new Date(iso).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+
+/* ---------- آیکن‌ها ---------- */
+var ICO={
+  cap:'<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.6V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.4"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.9-3M4 4.5V8h3.5M4 13a8 8 0 0 0 14.9 3M20 19.5V16h-3.5"/>',
+  logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h11"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  up:'<path d="M3 17l6-6 4 4 7-8M15 7h5v5"/>',
+  flat:'<path d="M4 12h15M14 7l5 5-5 5"/>',
+  down:'<path d="M3 7l6 6 4-4 7 8M15 17h5v-5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICO[n]+'</svg>'}
+
+/* ---------- دریافت داده و ورود (منطق قبلی) ---------- */
+/* دریافت داده: کش محلی + تلاش مجدد با تأخیر تصادفی + مهلت زمانی + یک درخواست مشترک */
+var CKEY='gb_data_cache',inflight=null,lastRefresh=0;
+function readCache(){try{var o=JSON.parse(LS.get(CKEY)||'null');if(o&&o.u===API_URL&&o.raw){var d=JSON.parse(o.raw);if(d&&(d.list||d.classes))return{d:d,raw:o.raw}}}catch(e){}return null}
+function writeCache(raw){try{LS.set(CKEY,JSON.stringify({u:API_URL,ts:Date.now(),raw:raw}))}catch(e){}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function fetchOnce(url,ms){
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},ms||10000);
+  try{
+    var r=await fetch(url,ctl?{signal:ctl.signal}:undefined);
+    if(!r.ok)throw new Error('http');
+    var raw=await r.text(),d=JSON.parse(raw);
+    if(!d||!(d.list||d.classes))throw new Error('bad');
+    return{d:d,raw:raw};
+  }finally{clearTimeout(tm)}
+}
+function raceFirst(ps){
+  return new Promise(function(res){
+    var left=ps.length;if(!left){res(null);return}
+    ps.forEach(function(p){p.then(function(x){if(x)res(x);else if(--left===0)res(null)},function(){if(--left===0)res(null)})});
+  });
+}
+function fetchData(force){
+  if(inflight)return inflight;
+  inflight=(async function(){
+    var bucket=force?Date.now():Math.floor(Date.now()/60000),delays=[0,1500,4000];
+    var srcs=[];if(WORKER_URL&&WORKER_URL.indexOf('http')===0)srcs.push(WORKER_URL);srcs.push(API_URL);
+    for(var i=0;i<delays.length;i++){
+      await sleep(i?delays[i]+Math.random()*1500:Math.random()*300);
+      /* هر دو مسیر هم‌زمان امتحان می‌شوند؛ هرکدام زودتر جواب داد استفاده می‌شود */
+      var x=await raceFirst(srcs.map(function(u){return fetchOnce(u+'?t='+bucket+(i?'&r='+i:''),12000).catch(function(){return null})}));
+      if(x)return x;
+    }
+    return null;
+  })().then(function(x){inflight=null;return x},function(){inflight=null;return null});
+  return inflight;
+}
+function loadData(cb,force){
+  if(!API_URL||API_URL.indexOf('PASTE_')===0){LOADFAIL=true;cb(false);return}
+  fetchData(force).then(function(x){
+    if(x){D=x.d;LOADFAIL=false;writeCache(x.raw);cb(true);return}
+    LOADFAIL=true;
+    if(!D){var c=readCache();if(c)D=c.d}
+    cb(!!D);
+  });
+}
+var LOGIN_WHY='';
+async function login(code){
+  code=digits(code).replace(/\D/g,'');rec=null;LOGIN_WHY='';
+  if(code.length!==10){LOGIN_WHY='short';return false}
+  if(!code||!D||!D.list)return false;
+  if(!(window.crypto&&crypto.subtle)){LOGIN_WHY='nocrypto';return false}
+  try{
+    var x=await idxOf(code,D.gs),it=D.list.find(function(i){return i.x===x});
+    if(!it){LOGIN_WHY='notfound';return false}
+    rec=await decryptRec(code,it.e);
+    LS.set('gb_code',code);return true;
+  }catch(e){rec=null;LOGIN_WHY='err';return false}
+}
+function loginMsg(){
+  if(LOGIN_WHY==='short')return 'کد ملی باید دقیقاً ۱۰ رقم باشد (صفر ابتدای کد را هم وارد کنید).';
+  if(LOGIN_WHY==='nocrypto')return 'این مرورگر یا روش باز کردن صفحه پشتیبانی نمی‌شود. لینک سایت را در Chrome یا Safari باز کنید (نه فایل ارسال‌شده و نه مرورگر داخل پیام‌رسان).';
+  if(LOGIN_WHY==='err')return 'خطا در بررسی کد. صفحه را ببندید و دوباره باز کنید.';
+  return 'کد اشتباه است یا هنوز اطلاعات شما ثبت نشده. اگر مطمئنید درست است، به معلم خبر دهید.';
+}
+
+/* ---------- ابزارهای نمایش ---------- */
+function toast(m){
+  var t=document.getElementById('toast');if(!t)return;
+  t.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';
+  clearTimeout(toastT);toastT=setTimeout(function(){t.innerHTML=''},3400);
+}
+function courseTitle(){return (D&&D.title)||'نمرات درس فرهنگ و هنر مدرسه شاهد'}
+function tier(v){
+  if(v>=17)return{k:'top',l:'عالی'};
+  if(v>=14)return{k:'good',l:'خوب'};
+  if(v>=10)return{k:'mid',l:'متوسط'};
+  return{k:'low',l:'نیازمند تلاش'};
+}
+function pct(v){return Math.max(0,Math.min(100,v/20*100))}
+function clip(s,n){s=String(s);return s.length>n?s.slice(0,Math.max(1,n-1))+'…':s}
+function ptName(p){return p.t||('نمرهٔ '+fmt(p.i+1))}
+
+function head(){
+  var nm=rec&&rec.name;
+  return '<header class="top"><div class="topin"><div class="brand"><span class="logo">'+ic('cap')+'</span><div class="bt"><h1>داشبورد دانش‌آموز</h1>'+
+    (nm?'<div class="hi">سلام، '+esc(nm)+' 👋</div>':'<div class="hi">'+esc(courseTitle())+'</div>')+'</div></div>'+
+    '<div class="acts"><button class="ib" data-act="refresh" aria-label="بروزرسانی" title="بروزرسانی">'+ic('refresh')+'</button>'+
+    '<button class="ib" data-act="theme" aria-label="تغییر حالت روشن و تاریک" title="حالت روشن / تاریک"><span class="i-moon">'+ic('moon')+'</span><span class="i-sun">'+ic('sun')+'</span></button>'+
+    (rec?'<button class="btn out" data-act="logout" aria-label="خروج" title="خروج">'+ic('logout')+'<span>خروج</span></button>':'')+
+    '</div></div></header>';
+}
+var VER='۵';
+function foot(){return '<div class="foot">نسخه صفحه '+VER+(D&&D.v?' | نسخه داده '+fmt(D.v):'')+'</div>'}
+
+/* ---------- حالت‌های بارگذاری / خطا ---------- */
+function skelDash(){return '<span class="vh" role="status">در حال دریافت اطلاعات…</span><div class="sk hero-sk"></div><div class="stats"><div class="sk s-sk"></div><div class="sk s-sk"></div><div class="sk s-sk"></div></div><div class="sk ch-sk"></div><div class="sk l-sk"></div>'}
+function skelAuth(){return '<span class="vh" role="status">در حال دریافت اطلاعات…</span><div class="sk auth-sk"></div>'}
+function errCard(){
+  return '<section class="card errc rise"><div class="ei">'+ic('alert')+'</div><h2>دریافت اطلاعات با مشکل مواجه شد</h2><p>اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.</p><button class="btn pri" data-act="refresh">تلاش مجدد</button></section>';
+}
+
+/* ---------- ورود ---------- */
+function codeCard(err,warn){
+  return '<section class="card auth rise"><div class="lk">'+ic('lock')+'</div><h2>ورود با کد ملی</h2><p class="sub">برای دیدن نمرات، کد ملی خودتان را وارد کنید.</p>'+
+    '<input id="code" inputmode="numeric" autocomplete="off" maxlength="10" enterkeyhint="go" aria-label="کد ملی" placeholder="کد ملی (۱۰ رقم)">'+
+    '<button class="btn pri big" id="go" data-act="login">مشاهده نمرات</button>'+
+    '<div class="err" id="err" role="alert">'+esc(err||'')+'</div>'+(warn?'<div class="note">'+esc(warn)+'</div>':'')+'</section>';
+}
+
+/* ---------- نمودار ---------- */
+function mean(a){var s=0;a.forEach(function(p){s+=p.v});return a.length?s/a.length:0}
+function trendOf(pts){
+  var n=pts.length;if(n<3)return null;
+  var k=Math.floor(n/2),a=mean(pts.slice(0,k)),b=mean(pts.slice(n-k)),d=b-a;
+  return{a:a,b:b,d:d,k:k,key:d>=0.5?'up':(d<=-0.5?'down':'flat')};
+}
+function trendHtml(pts){
+  var t=trendOf(pts);
+  if(!t)return '<div class="trend tr-na"><span class="ti">'+ic('info')+'</span><div><b>روند کلی عملکرد شما</b><span>برای نمایش روند، دست‌کم ۳ نمره لازم است.</span></div></div>';
+  var lab={up:'رو به پیشرفت',flat:'ثابت',down:'نیازمند توجه'}[t.key];
+  var recent=t.k===1?'آخرین نمره':'میانگین '+fmt(t.k)+' نمرهٔ آخر',first=t.k===1?'اولین نمره':'میانگین '+fmt(t.k)+' نمرهٔ نخست';
+  var det;
+  if(t.key==='flat')det=recent+' ('+fmt(t.b)+') و '+first+' ('+fmt(t.a)+') کمتر از نیم نمره اختلاف دارند.';
+  else det=recent+' '+fmt(t.b)+' است؛ '+fmt(Math.abs(t.d))+' نمره '+(t.d>0?'بیشتر':'کمتر')+' از '+first+' ('+fmt(t.a)+').';
+  return '<div class="trend tr-'+t.key+'"><span class="ti">'+ic(t.key)+'</span><div><b>روند کلی عملکرد شما: '+lab+'</b><span>'+esc(det)+'</span></div></div>';
+}
+/* منحنی یکنوا (بدون overshoot) تا نمودار هرگز مقداری خارج از داده‌ها نشان ندهد */
+function mono(P){
+  var n=P.length,d=[],m=[],t=[],i;
+  for(i=0;i<n-1;i++){d[i]=P[i+1][0]-P[i][0];m[i]=(P[i+1][1]-P[i][1])/d[i]}
+  t[0]=m[0];t[n-1]=m[n-2];
+  for(i=1;i<n-1;i++)t[i]=(m[i-1]*m[i]<=0)?0:(m[i-1]+m[i])/2;
+  for(i=0;i<n-1;i++){
+    if(m[i]===0){t[i]=0;t[i+1]=0;continue}
+    var a=t[i]/m[i],b=t[i+1]/m[i],s=a*a+b*b;
+    if(s>9){var k=3/Math.sqrt(s);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}
+  }
+  var p='M'+P[0][0].toFixed(1)+','+P[0][1].toFixed(1);
+  for(i=0;i<n-1;i++){var h=d[i]/3;
+    p+='C'+(P[i][0]+h).toFixed(1)+','+(P[i][1]+t[i]*h).toFixed(1)+' '+(P[i+1][0]-h).toFixed(1)+','+(P[i+1][1]-t[i+1]*h).toFixed(1)+' '+P[i+1][0].toFixed(1)+','+P[i+1][1].toFixed(1);
+  }
+  return p;
+}
+function drawChart(animate){
+  if(!CH)return;
+  var host=CH.host,pts=CH.pts,W=Math.floor(host.clientWidth);if(!W)return;CH.w=W;
+  var small=W<480,H=small?236:296,m={t:14,r:14,b:small?32:38,l:small?30:36},pad=small?14:22;
+  var x0=m.l+pad,x1=W-m.r-pad,y0=m.t,y1=H-m.b,n=pts.length;
+  function X(i){return n===1?(x0+x1)/2:x0+(x1-x0)*i/(n-1)}
+  function Y(v){return y1-(y1-y0)*(Math.max(0,Math.min(20,v))/20)}
+  var P=pts.map(function(p,i){return[X(i),Y(p.v)]});CH.P=P;
+  var per=n>1?(x1-x0)/(n-1):999,useTitles=(n===1)||per>=64;
+  var label='نمودار خطی نمرات: '+pts.map(function(p){return ptName(p)+' '+fmt(p.v)}).join('، ');
+  var s='<svg class="chsvg'+(animate?' anim':'')+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'" style="direction:ltr">';
+  s+='<defs><linearGradient id="chl" gradientUnits="userSpaceOnUse" x1="'+x0+'" y1="0" x2="'+(x1+1)+'" y2="0"><stop offset="0" style="stop-color:var(--pri)"/><stop offset="1" style="stop-color:var(--pri2)"/></linearGradient>'+
+     '<linearGradient id="cha" gradientUnits="userSpaceOnUse" x1="0" y1="'+y0+'" x2="0" y2="'+y1+'"><stop offset="0" style="stop-color:var(--pri);stop-opacity:.24"/><stop offset="1" style="stop-color:var(--pri);stop-opacity:0"/></linearGradient></defs>';
+  [0,5,10,15,20].forEach(function(v){
+    var y=Y(v).toFixed(1);
+    s+='<line class="'+(v===10?'g10':'gr')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/>';
+    s+='<text class="ax" x="'+(m.l-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+fmt(v)+'</text>';
+  });
+  var step=useTitles?1:(per>=22?1:Math.ceil(22/per)),maxc=Math.max(3,Math.min(16,Math.floor((per-10)/6.4)));
+  pts.forEach(function(p,i){
+    var txt=null;
+    if(useTitles)txt=p.t?clip(p.t,n===1?24:maxc):fmt(i+1);
+    else if(i%step===0)txt=fmt(i+1);
+    if(txt!==null)s+='<text class="ax" x="'+P[i][0].toFixed(1)+'" y="'+(y1+(small?20:24))+'" text-anchor="middle">'+esc(txt)+'</text>';
+  });
+  s+='<line class="guide" x1="0" x2="0" y1="'+y0+'" y2="'+y1+'"/>';
+  if(n>1){
+    var ln=mono(P);
+    s+='<path class="ar" d="'+ln+'L'+P[n-1][0].toFixed(1)+','+y1+'L'+P[0][0].toFixed(1)+','+y1+'Z" fill="url(#cha)"/>';
+    s+='<path class="ln" pathLength="1" d="'+ln+'" stroke="url(#chl)"/>';
+  }
+  P.forEach(function(q,i){
+    s+='<g class="pt" style="--k:'+i+'"><circle class="hit" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="16"/><circle class="dot" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5"/></g>';
+  });
+  s+='</svg><div class="tip" hidden></div>';
+  host.innerHTML=s;
+  if(CH.act!=null&&CH.act<n)setActive(CH.act);else CH.act=null;
+}
+function setActive(i){
+  if(!CH)return;var host=CH.host,dots=host.querySelectorAll('.pt'),g=host.querySelector('.guide'),tip=host.querySelector('.tip');
+  if(!g||!tip)return;
+  for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k===i);
+  if(i==null){g.style.opacity=0;tip.hidden=true;CH.act=null;return}
+  var q=CH.P[i],p=CH.pts[i];if(!q||!p)return;
+  g.setAttribute('x1',q[0]);g.setAttribute('x2',q[0]);g.style.opacity=1;
+  tip.innerHTML='<b>'+esc(ptName(p))+'</b>'+(p.r?'<span class="r">'+esc(p.r)+'</span>':'')+'<span class="s">'+fmt(p.v)+' <small>از ۲۰</small></span>';
+  tip.hidden=false;
+  var W=host.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;
+  var left=Math.max(4,Math.min(W-tw-4,q[0]-tw/2)),top=q[1]-th-14;if(top<0)top=q[1]+16;
+  tip.style.left=left+'px';tip.style.top=top+'px';CH.act=i;
+}
+function nearest(e){
+  var r=CH.host.getBoundingClientRect(),x=e.clientX-r.left,b=0,bd=1e9;
+  CH.P.forEach(function(q,i){var d=Math.abs(q[0]-x);if(d<bd){bd=d;b=i}});
+  return b;
+}
+function initChart(){
+  var host=document.getElementById('chart');
+  CH=null;
+  if(!host||!VIEW||!VIEW.pts.length)return;
+  CH={host:host,pts:VIEW.pts,P:[],act:null};
+  drawChart(true);
+  host.addEventListener('pointermove',function(e){if(CH&&CH.host===host){var i=nearest(e);if(i!==CH.act)setActive(i)}});
+  host.addEventListener('pointerdown',function(e){if(CH&&CH.host===host)setActive(nearest(e))});
+  host.addEventListener('pointerleave',function(e){if(CH&&CH.host===host&&e.pointerType==='mouse')setActive(null)});
+}
+var rzT=null;
+window.addEventListener('resize',function(){
+  cancelAnimationFrame(rzT);
+  rzT=requestAnimationFrame(function(){if(CH&&CH.host&&document.body.contains(CH.host)){var w=Math.floor(CH.host.clientWidth);if(w&&w!==CH.w){CH.w=w;drawChart(false)}}});
+});
+document.addEventListener('pointerdown',function(e){if(CH&&CH.act!=null&&!e.target.closest('#chart'))setActive(null)});
+
+/* ---------- داشبورد ---------- */
+function scoreList(pts){
+  var arr=pts.slice();
+  if(sortKey==='high')arr.sort(function(a,b){return b.v-a.v||a.i-b.i});
+  else if(sortKey==='low')arr.sort(function(a,b){return a.v-b.v||a.i-b.i});
+  return arr.map(function(p){
+    var t=tier(p.v),pc=pct(p.v);
+    return '<div class="sc t-'+t.k+'"><span class="no" title="ترتیب ثبت">'+fmt(p.i+1)+'</span>'+
+      '<div class="st"><b>'+esc(p.t||'نمره')+'</b>'+(p.r?'<span class="rs">'+esc(p.r)+'</span>':'')+
+      '<div class="pw"><div class="pb"><i data-w="'+pc.toFixed(1)+'"></i></div><span class="pp">'+fmt(Math.round(pc*10)/10)+'٪</span></div></div>'+
+      '<div class="sv2"><b>'+fmt(p.v)+'</b><small>از ۲۰</small><em class="pill">'+t.l+'</em></div></div>';
+  }).join('');
+}
+function animateBars(root){
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var els=(root||document).querySelectorAll('.pb i[data-w]');
+    for(var i=0;i<els.length;i++)els[i].style.width=els[i].getAttribute('data-w')+'%';
+  })});
+}
+function sortChips(){
+  var o=[['order','به ترتیب ثبت'],['high','بیشترین نمره'],['low','کمترین نمره']];
+  return '<div class="chips" role="group" aria-label="مرتب‌سازی نمرات">'+o.map(function(x){return '<button class="fc'+(sortKey===x[0]?' on':'')+'" data-act="sort" data-k="'+x[0]+'" aria-pressed="'+(sortKey===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+}
+function heroHtml(r,fin,avg,ds){
+  var pl=0,mi=0;ds.forEach(function(d){if(d&&d.t>0)pl++;else mi++});
+  var ring='';
+  if(fin!=null){
+    var C=326.73,p=Math.max(0,Math.min(1,fin/20));
+    ring='<div class="ringw"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rgd" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="110" y2="110"><stop offset="0" style="stop-color:var(--pri)"/><stop offset="1" style="stop-color:var(--pri2)"/></linearGradient></defs>'+
+      '<circle class="rt" cx="60" cy="60" r="52"/><circle class="rp" id="ringp" cx="60" cy="60" r="52" stroke="url(#rgd)" transform="rotate(-90 60 60)" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'" data-off="'+(C*(1-p)).toFixed(2)+'"/></svg>'+
+      '<div class="rc"><b>'+fmt(fin)+'</b><span>از ۲۰</span></div></div><div class="rl">نمره نهایی</div></div>';
+  }
+  var eq='';
+  if(fin!=null&&avg!=null){
+    eq='<div class="eq"><span>میانگین نمرات <b>'+fmt(avg)+'</b></span>'+(ds.length?'<span class="p">مثبت <b dir="ltr">+'+fmt(pl)+'</b></span><span class="n">منفی <b dir="ltr">−'+fmt(mi)+'</b></span>':'')+'</div>';
+  }
+  return '<section class="card hero rise" style="--i:0"><div class="tx">'+(r.cls?'<span class="chip">'+esc(r.cls)+'</span>':'')+'<h2>'+esc(courseTitle())+'</h2>'+
+    (D&&D.updated?'<div class="sub">آخرین بروزرسانی: '+esc(fdate(D.updated))+'</div>':'')+eq+'</div>'+ring+'</section>';
+}
+function discCard(ds){
+  var pl=0,mi=0;ds.forEach(function(d){if(d&&d.t>0)pl++;else mi++});
+  var tot=ds.length;
+  return '<section class="card rise" style="--i:4"><div class="sh"><span class="ci">⭐</span><div><h3>وضعیت فعالیت و انضباط</h3></div></div>'+
+    '<div class="dn"><div class="p"><b>'+fmt(pl)+'</b><span>مثبت‌ها</span></div><div class="n"><b>'+fmt(mi)+'</b><span>منفی‌ها</span></div></div>'+
+    '<div class="db" aria-hidden="true"><i class="p" style="width:'+(pl/tot*100).toFixed(1)+'%"></i><i class="n" style="width:'+(mi/tot*100).toFixed(1)+'%"></i></div>'+
+    '<ul class="dl">'+ds.map(function(d){var p=d&&d.t>0,nt=d&&d.n?String(d.n):'';return '<li class="de '+(p?'p':'n')+'"><span class="tg" dir="ltr">'+(p?'+۱':'−۱')+'</span><span class="nt'+(nt?'':' e')+'">'+(nt?esc(nt):'بدون توضیح')+'</span></li>'}).join('')+'</ul></section>';
+}
+function hasRank(r){return !!(r&&r.rk&&Array.isArray(r.rk.l)&&r.rk.l.length>1)}
+function rankCard(r){
+  if(!hasRank(r))return '';
+  var k=r.rk,n=k.n|0,me=(k.i>=0&&k.i<k.l.length)?k.l[k.i]:null,rank=me?(me[1]|0):0;
+  var medal=['🥇','🥈','🥉'];
+  var box;
+  if(rank>0){
+    var msg=rank===1?'🏆 شما نفر اول کلاس هستید!':(rank<=3?'🎉 در میان سه نفر برتر کلاس هستید':'نفر '+fmt(rank)+' از '+fmt(n)+' نفر');
+    box='<div class="rkme"><div class="rkn" aria-hidden="true">'+fmt(rank)+'</div><div><b>جایگاه شما در کلاس</b><span>'+msg+'</span>'+'</div></div>';
+  }else{
+    box='<div class="rkme"><div class="rkn na" aria-hidden="true">—</div><div><b>جایگاه شما در کلاس</b><span>پس از ثبت اولین نمره، رتبهٔ شما مشخص می‌شود.</span></div></div>';
+  }
+  var rows=k.l.map(function(x,i){
+    var rr=x[1]|0,mine=(i===k.i);
+    var badge=rr>0&&rr<=3?medal[rr-1]:(rr>0?fmt(rr):'—');
+    var av=(x[2]!=null&&isFinite(x[2]))?'<span class="rav" dir="ltr">'+fmt(x[2])+'</span>':'<span class="rav na">—</span>';
+    return '<li class="rw'+(mine?' me':'')+(rr>0&&rr<=3?' m'+rr:'')+(rr===0?' nr':'')+'"'+(mine?' aria-current="true"':'')+'><span class="rn">'+badge+'</span><span class="rnm">'+esc(x[0])+'</span>'+(mine?'<em class="you">شما</em>':'')+av+'</li>';
+  }).join('');
+  var tops=k.l.map(function(x,i){return{x:x,i:i}}).filter(function(o){var q=o.x[1]|0;return q>0&&q<=3});
+  var pod='';
+  if(tops.length){
+    pod='<div class="pod"><div class="podt">🏅 سه نفر برتر کلاس</div>'+tops.map(function(o){
+      var q=o.x[1]|0,mine=(o.i===k.i);
+      return '<div class="pr'+(mine?' me':'')+'"><span class="pm">'+medal[q-1]+'</span><span class="pn">'+esc(o.x[0])+(mine?' (شما)':'')+'</span><b class="pa" dir="ltr">'+((o.x[2]!=null&&isFinite(o.x[2]))?fmt(o.x[2]):'—')+'</b></div>';
+    }).join('')+'</div>';
+  }
+  return '<aside class="card rk rise" style="--i:1" aria-label="رتبه‌بندی کلاس"><div class="sh"><span class="ci">🏆</span><div><h3>رتبه‌بندی کلاس</h3><div class="sub">بر اساس نمرهٔ نهایی (میانگین + مثبت − منفی) — '+fmt(k.l.length)+' نفر</div></div></div>'+
+    box+pod+'<ol class="rkl" id="rkl">'+rows+'</ol><div class="rkf">نمرهٔ نهایی هر نفر (میانگین نمرات با احتساب مثبت و منفی) جلوی نامش نوشته شده است. هم‌امتیازها رتبهٔ یکسان دارند.</div></aside>';
+}
+function dash(){
+  var r=rec,cols=Array.isArray(r.cols)?r.cols:[],ds=Array.isArray(r.d)?r.d:[];
+  var pts=[];cols.forEach(function(c){if(c&&typeof c.v==='number'&&isFinite(c.v))pts.push({i:pts.length,t:String(c.s||''),r:String(c.r||''),v:c.v})});
+  var n=pts.length,best=null;pts.forEach(function(p){if(best===null||p.v>best)best=p.v});
+  var avg=(r.avg!=null&&isFinite(r.avg))?r.avg:(n?mean(pts):null);
+  var fin=(r.final!=null&&isFinite(r.final))?r.final:null;
+  VIEW={pts:pts};
+  var h='';
+  if(LOADFAIL)h+='<div class="alert" role="alert"><span>بروزرسانی انجام نشد؛ اطلاعات قبلی نمایش داده می‌شود.</span><button class="btn" data-act="refresh">تلاش مجدد</button></div>';
+  var rk=rankCard(r);
+  function wrapDash(top,rest){return h+'<div class="dg'+(rk?' hasrk':'')+'"><div class="g-top">'+top+'</div>'+rk+'<div class="g-rest">'+rest+'</div></div>'}
+  if(!n){
+    return wrapDash(heroHtml(r,fin,avg,ds),'<section class="card empty rise" style="--i:1"><div class="em">📚</div><h3>هنوز نمره‌ای ثبت نشده است</h3><p>به محض ثبت اولین نمره، نمودار پیشرفت و آمارها نمایش داده خواهند شد.</p></section>'+(ds.length?discCard(ds):''));
+  }
+  var top='<div class="sumrow">'+heroHtml(r,fin,avg,ds)+'<div class="stats rise" style="--i:1"><div class="card stat"><div class="k">میانگین نمرات</div><div class="v">'+fmt(avg)+'<small>از ۲۰</small></div></div>'+
+     '<div class="card stat"><div class="k">تعداد نمرات</div><div class="v">'+fmt(n)+'</div></div>'+
+     '<div class="card stat"><div class="k">بهترین نمره</div><div class="v">'+fmt(best)+'<small>از ۲۰</small></div></div></div></div>';
+  var rest='<section class="card rise" style="--i:2"><div class="sh"><span class="ci">📈</span><div><h3>پیشرفت تحصیلی من</h3><div class="sub">بر اساس '+fmt(n)+' نمرهٔ ثبت‌شده، به ترتیب ثبت</div></div></div>'+
+     '<div class="chartbox" id="chart"></div><div class="cfoot">روی هر نقطه بزنید تا عنوان و نمره را ببینید. خط‌چین، نمرهٔ ۱۰ است.</div>'+trendHtml(pts)+'</section>';
+  rest+='<div class="two'+(ds.length?' d2':'')+'"><section class="card rise" style="--i:3"><div class="sh"><span class="ci">📝</span><div><h3>نمرات من</h3></div></div>'+
+     (n>=3?sortChips():'')+'<div class="sl" id="scl">'+scoreList(pts)+'</div></section>'+(ds.length?discCard(ds):'')+'</div>';
+  return wrapDash(top,rest);
+}
+function afterDash(){
+  initChart();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var rg=document.getElementById('ringp');if(rg)rg.style.strokeDashoffset=rg.getAttribute('data-off');
+  })});
+  animateBars();
+  var rl=document.getElementById('rkl'),mine=rl&&rl.querySelector('.rw.me');
+  if(rl&&mine)rl.scrollTop=Math.max(0,mine.offsetTop-(rl.clientHeight-mine.offsetHeight)/2);
+}
+
+/* ---------- رندر اصلی ---------- */
+function render(err){
+  CH=null;document.body.classList.remove('wide');
+  if(busy){
+    var ds=!!(rec||LS.get('gb_code'));
+    $app.innerHTML=head()+'<main class="wrap'+(ds?'':' narrow')+'" aria-busy="true">'+(ds?skelDash():skelAuth())+foot()+'</main>';return;
+  }
+  if(rec){var dh=dash();$app.innerHTML=head()+'<main class="wrap'+(hasRank(rec)?' wide':'')+'">'+dh+foot()+'</main>';if(hasRank(rec))document.body.classList.add('wide');afterDash();return}
+  if(!D){$app.innerHTML=head()+'<main class="wrap narrow">'+errCard()+foot()+'</main>';return}
+  if(D.requireCode){
+    var warn=D.list?'':'اطلاعات موجود قدیمی است. معلم باید در پنل معلم دوباره «ثبت آنلاین» را بزند.';
+    $app.innerHTML=head()+'<main class="wrap narrow">'+codeCard(err,warn)+foot()+'</main>';return;
+  }
+  if(!D.classes||!D.classes.length){$app.innerHTML=head()+'<main class="wrap narrow">'+errCard()+foot()+'</main>';return}
+  var cls=D.classes.find(function(c){return c.id===sel.c});
+  var st=cls&&cls.students.find(function(s){return s.id===sel.s});
+  if(st){rec=st.rec;rec.name=rec.name||st.name;rec.cls=rec.cls||cls.name;render();return}
+  $app.innerHTML=head()+'<main class="wrap narrow"><section class="card auth rise"><h2>انتخاب دانش‌آموز</h2><div class="note">ورود با کد از تنظیمات معلم فعال نشده است؛ کلاس و نام خود را انتخاب کنید.</div>'+
+    '<label class="lbl" for="ssel">کلاس</label><select id="ssel">'+D.classes.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('')+'</select>'+
+    '<label class="lbl" for="sq">نام خود را جستجو کنید</label><input id="sq" type="search" placeholder="بخشی از نام…"><div class="list" id="slist"></div></section>'+foot()+'</main>';
+  if(!sel.c)sel.c=D.classes[0].id;
+  document.getElementById('ssel').value=sel.c;filter();
+}
+function filter(){
+  var s=document.getElementById('ssel'),q=document.getElementById('sq'),l=document.getElementById('slist');if(!s||!l)return;
+  sel.c=s.value;var cls=D.classes.find(function(c){return c.id===sel.c});if(!cls)return;
+  var qq=nrm(q.value);
+  var items=cls.students.filter(function(x){return !qq||nrm(x.name).indexOf(qq)>=0}).slice(0,60);
+  l.innerHTML=items.length?items.map(function(x){return '<button data-act="spick" data-s="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join(''):'<div class="sub">موردی پیدا نشد.</div>';
+}
+async function doLogin(){
+  var i=document.getElementById('code'),b=document.getElementById('go');if(!i||!i.value.trim())return;
+  var val=i.value;
+  b.disabled=true;b.textContent='در حال بررسی…';
+  if(!D||!D.list){busy=true;render();loadData(async function(ok){busy=false;if(ok&&D.list){var ok2=await login(val);render(ok2?'':loginMsg())}else render('اتصال به سرور برقرار نشد. اینترنت را بررسی کنید (در بعضی شبکه‌ها VPN یا شبکهٔ دیگر لازم است) و دوباره تلاش کنید.')},true);return}
+  var ok=await login(val);
+  if(!ok&&LOGIN_WHY==='notfound'){
+    /* ممکن است داده‌های ذخیره‌شدهٔ قدیمی باشد؛ یک‌بار تازه دریافت و دوباره امتحان می‌شود */
+    busy=true;render();
+    var x=await fetchData(true);
+    busy=false;
+    if(x){D=x.d;writeCache(x.raw);ok=await login(val)}
+  }
+  render(ok?'':loginMsg());
+}
+function refresh(){
+  if(D&&Date.now()-lastRefresh<8000){toast('چند ثانیه صبر کنید و دوباره بروزرسانی را بزنید.');return}
+  lastRefresh=Date.now();
+  busy=true;render();
+  loadData(async function(ok){
+    busy=false;
+    if(ok&&D.requireCode){var c=LS.get('gb_code');if(c&&!(await login(c)))LS.del('gb_code')}
+    else if(ok&&!D.requireCode&&sel.s)rec=null;
+    render();
+    if(LOADFAIL&&D)toast('بروزرسانی انجام نشد؛ اتصال اینترنت را بررسی کنید.');
+  },true);
+}
+function toggleTheme(){
+  var el=document.documentElement,t=el.getAttribute('data-theme');
+  var dark=t?t==='dark':!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var nx=dark?'light':'dark';el.setAttribute('data-theme',nx);LS.set('gb_theme',nx);
+}
+
+$app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='refresh')refresh();
+  else if(a==='login')doLogin();
+  else if(a==='logout'){rec=null;sel.s=null;LS.del('gb_code');render()}
+  else if(a==='spick'){sel.s=b.dataset.s;render()}
+  else if(a==='theme')toggleTheme();
+  else if(a==='sort'){
+    sortKey=b.dataset.k;
+    var l=document.getElementById('scl');
+    if(l&&VIEW){l.innerHTML=scoreList(VIEW.pts);animateBars(l)}
+    var cs=$app.querySelectorAll('.fc');
+    for(var i=0;i<cs.length;i++){var on=cs[i].dataset.k===sortKey;cs[i].classList.toggle('on',on);cs[i].setAttribute('aria-pressed',on)}
+  }
+});
+$app.addEventListener('change',function(e){if(e.target.id==='ssel')filter()});
+$app.addEventListener('input',function(e){
+  if(e.target.id==='sq')filter();
+  else if(e.target.id==='code'){var v=digits(e.target.value).replace(/\D/g,'').slice(0,10);if(v!==e.target.value)e.target.value=v}
+});
+$app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();doLogin()}});
+async function autoLogin(){
+  if(D&&D.requireCode&&D.list){var c=LS.get('gb_code');if(c&&!(await login(c)))LS.del('gb_code')}
+}
+var cached=readCache();
+if(cached){
+  /* نمایش فوری از کش؛ بروزرسانی بی‌صدا در پس‌زمینه */
+  D=cached.d;
+  autoLogin().then(function(){
+    busy=false;render();
+    fetchData(false).then(async function(x){
+      if(!x){LOADFAIL=true;if(rec)render();return}
+      writeCache(x.raw);LOADFAIL=false;
+      if(x.raw===cached.raw){if(rec)render();return}
+      D=x.d;await autoLogin();render();
+    });
+  });
+}else{
+  busy=true;render();
+  loadData(async function(ok){
+    busy=false;
+    if(ok)await autoLogin();
+    render();
+  });
+}
+window.addEventListener('online',function(){if(!D&&!busy)refresh()});
+
+})();
+</script>
+</body>
+</html>
