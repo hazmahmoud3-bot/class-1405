@@ -685,7 +685,7 @@ function archBlock(){
 function archTable(t,c){
   var cap=!!t.cap20,h='<div class="tw"><table class="gt"><thead><tr><th class="nm">دانش‌آموز</th>';
   c.cols.forEach(function(x,i){h+='<th>'+(esc(x.subject)||('#'+fmt(i+1)))+(x.date?'<br><small>'+esc(x.date)+'</small>':'')+'</th>'});
-  h+='<th>نمره انضباطی</th><th>غیبت</th><th>سیدا</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
+  h+='<th>نمره انضباطی</th><th>غیبت</th><th>نمره کارنامه</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
   c.students.forEach(function(s,i){var r=calc(c,s,cap);h+='<tr><td class="nm"><span class="idx">'+fmt(i+1)+'</span>'+esc(s.name)+'</td>';
     c.cols.forEach(function(x){var v=s.scores[x.id];h+='<td>'+(typeof v==='number'?fmt(v):(v==='غ'?'غ':''))+'</td>'});
     h+='<td>'+discHtml(r)+'</td><td>'+fmt((s.abs||[]).length)+'</td><td>'+(sidaText(s)||'—')+'</td><td class="av">'+avgHtml(r)+'</td></tr>'});
@@ -709,7 +709,7 @@ function renderTable(){
     var hits=[];
     S.classes.forEach(function(c){c.students.forEach(function(st,i){if(nrm(st.name).indexOf(gq)>=0||(st.code&&nrm(st.code).indexOf(gq)>=0))hits.push({c:c,s:st,i:i})})});
     if(!hits.length){box.innerHTML='<div class="card empty">در هیچ‌یک از کلاس‌ها دانش‌آموزی با این مشخصات پیدا نشد.</div>';return}
-    var gh='<div class="sub" style="margin:6px 2px">'+fmt(hits.length)+' نتیجه در بین همهٔ کلاس‌ها — روی نام دانش‌آموز بزنید تا وارد کلاس و ردیف او شوید و نمره بنویسید.</div><div class="tw"><table class="gt"><thead><tr><th class="nm">دانش‌آموز</th><th>کلاس</th><th class="nidcol">کد ملی</th><th class="sidah">نمره واردشده<br>در سیدا</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
+    var gh='<div class="sub" style="margin:6px 2px">'+fmt(hits.length)+' نتیجه در بین همهٔ کلاس‌ها — روی نام دانش‌آموز بزنید تا وارد کلاس و ردیف او شوید و نمره بنویسید.</div><div class="tw"><table class="gt"><thead><tr><th class="nm">دانش‌آموز</th><th>کلاس</th><th class="nidcol">کد ملی</th><th class="sidah">نمره<br>کارنامه</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
     hits.forEach(function(h2){var r=calc(h2.c,h2.s);
       gh+='<tr><td class="nm"><span class="idx">'+fmt(h2.i+1)+'</span><button class="lnk" data-act="gostu" data-cl="'+h2.c.id+'" data-s="'+h2.s.id+'">'+esc(h2.s.name)+'</button></td><td style="text-align:center">'+esc(h2.c.name)+'</td><td class="nidcol" style="text-align:center;font-family:monospace">'+esc(h2.s.code||'—')+'</td><td style="text-align:center;font-weight:700">'+(sidaText(h2.s)||'—')+'</td><td class="av">'+avgHtml(r)+'</td></tr>'});
     box.innerHTML=gh+'</tbody></table></div>';return;
@@ -718,13 +718,13 @@ function renderTable(){
   var q=nrm(query);
   var h='<div class="tw'+(compact?' compact':'')+'"><table class="gt"><thead><tr><th class="nm">دانش‌آموز ('+fmt(cls.students.length)+')</th><th class="nidcol" style="min-width:130px">کد ملی</th>';
   cls.cols.forEach(function(c,ci){h+='<th class="col"><div class="colhead" data-act="editcol" data-c="'+c.id+'" title="'+esc((c.subject||'نمره بدون‌نام')+(c.reason?' — '+c.reason:'')+(c.date?' — '+c.date:''))+'">'+(esc(c.subject)||('#'+fmt(ci+1)))+(c.date?'<br><small style="font-weight:400;opacity:.65">'+esc(c.date)+'</small>':'')+(c.doc?' 📎':'')+'</div><input class="cf" data-c="'+c.id+'" data-f="subject" placeholder="موضوع نمره" value="'+esc(c.subject)+'"><input class="cf" data-c="'+c.id+'" data-f="reason" placeholder="علت / توضیح" value="'+esc(c.reason)+'"><input class="cf" data-c="'+c.id+'" data-f="date" inputmode="none" autocomplete="off" placeholder="تاریخ (شمسی)" value="'+esc(c.date||'')+'"><button class="docb" data-act="doc" data-c="'+c.id+'" title="تصویر سند این ستون">'+(c.doc?'🖼 مشاهده سند':'📎 بارگذاری سند')+'</button><button class="x" data-act="delcol" data-c="'+c.id+'">حذف ستون</button></th>'});
-  h+='<th>نمره انضباطی</th><th>غیبت</th><th class="sidah">نمره واردشده<br>در سیدا</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
+  h+='<th>نمره انضباطی</th><th>غیبت</th><th class="sidah">نمره<br>کارنامه</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
   cls.students.forEach(function(st,i){
     if(q&&nrm(st.name).indexOf(q)<0)return;
     var r=calc(cls,st);
     h+='<tr data-row="'+st.id+'"><td class="nm">'+(q?'':'<span class="dh" data-drag="'+st.id+'" title="بکشید و جابه‌جا کنید">⋮⋮</span>')+'<span class="idx">'+fmt(i+1)+'</span><button class="lnk" data-act="stu" data-s="'+st.id+'">'+esc(st.name)+(st.code?'':' <span style="color:var(--bad)" title="کد ملی ثبت نشده">⚠</span>')+'</button></td><td class="nidcol"><input class="nid" inputmode="numeric" maxlength="10" data-s="'+st.id+'" value="'+esc(st.code||'')+'" placeholder="کد ملی" style="width:100%;min-width:110px;text-align:center;font-family:monospace"></td>';
     cls.cols.forEach(function(c){var v=st.scores[c.id],ab=(v==='غ');h+='<td><input class="sc'+(ab?' isab':'')+'" inputmode="decimal" data-c="'+c.id+'" data-s="'+st.id+'" value="'+(typeof v==='number'?fmt(v):(ab?'غ':''))+'"></td>'});
-    h+='<td><div class="disc"><button class="b n" data-act="dm" data-s="'+st.id+'" title="منفی">−</button><button class="lnk dc" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش موارد مثبت/منفی">'+discHtml(r)+'</button><button class="b p" data-act="dp" data-s="'+st.id+'" title="مثبت">+</button></div></td><td><div class="abs"><button class="b" data-act="ab" data-s="'+st.id+'" title="ثبت غیبت برای امروز">＋ غایب</button><button class="lnk ac" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش غیبت‌ها">'+absHtml(st)+'</button></div></td><td><input class="sc sida" inputmode="decimal" aria-label="نمره واردشده در سیدا" data-c="__sida" data-s="'+st.id+'" value="'+sidaText(st)+'"></td><td class="av">'+avgHtml(r)+'</td></tr>';
+    h+='<td><div class="disc"><button class="b n" data-act="dm" data-s="'+st.id+'" title="منفی">−</button><button class="lnk dc" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش موارد مثبت/منفی">'+discHtml(r)+'</button><button class="b p" data-act="dp" data-s="'+st.id+'" title="مثبت">+</button></div></td><td><div class="abs"><button class="b" data-act="ab" data-s="'+st.id+'" title="ثبت غیبت برای امروز">＋ غایب</button><button class="lnk ac" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش غیبت‌ها">'+absHtml(st)+'</button></div></td><td><input class="sc sida" inputmode="decimal" aria-label="نمره کارنامه" data-c="__sida" data-s="'+st.id+'" value="'+sidaText(st)+'"></td><td class="av">'+avgHtml(r)+'</td></tr>';
   });
   box.innerHTML=h+'</tbody></table></div>';
 }
@@ -928,7 +928,7 @@ function openGradeExport(){
   if(!cls.cols.length||!cls.students.length){toast('ابتدا دانش‌آموز و ستون نمره اضافه کنید');return}
   M={type:'gexport'};
   var opts=cls.cols.map(function(c,i){return '<option value="'+c.id+'">'+esc((c.subject||'نمره بدون‌نام')+(c.date?' — '+c.date:'')+(c.reason?' — '+c.reason:''))+' (ستون '+fmt(i+1)+')</option>'}).join('');
-  opts='<option value="__avg">📊 میانگین نمرات (همهٔ ستون‌ها)</option><option value="__fin">📊 میانگین نهایی (با احتساب مثبت/منفی انضباطی)</option><option value="__sida">📝 نمره واردشده در سیدا</option>'+opts;
+  opts='<option value="__avg">📊 میانگین نمرات (همهٔ ستون‌ها)</option><option value="__fin">📊 میانگین نهایی (با احتساب مثبت/منفی انضباطی)</option><option value="__sida">📝 نمره کارنامه</option>'+opts;
   var h='<h2>خروجی نمرات کلاس «'+esc(cls.name)+'»</h2>';
   h+='<div class="sub">یک ستون را انتخاب کنید، نمرات را کپی کنید و در سایت سایما بچسبانید. ترتیب همان ترتیب لیست کلاس است. «غ» یعنی غایب و جای خالی یعنی نمره ثبت نشده. این بخش فقط می‌خواند و هیچ نمره‌ای را تغییر نمی‌دهد.</div>';
   h+='<div class="row"><button class="btn pri" id="gxsyma">📑 خروجی آمادهٔ «درج نمره از اکسل» سایما</button></div>';
@@ -951,7 +951,7 @@ function openGradeExport(){
     var v=cid==='__sida'?st.sida:st.scores[cid];return typeof v==='number'?dig(String(cap20(v)),fa):''}
   function cur(){var cid=document.getElementById('gxcol').value,fa=document.getElementById('gxdig').value==='fa';return{cid:cid,fa:fa,col:cls.cols.find(function(c){return c.id===cid})}}
   function colName(c,i){if(!c)return '';return (c.subject||('ستون '+(i+1)))+(c.date?' '+c.date:'')}
-  function curName(k){return k.cid==='__avg'?'میانگین نمرات':k.cid==='__fin'?'میانگین نهایی':k.cid==='__sida'?'نمره واردشده در سیدا':colName(k.col,cls.cols.indexOf(k.col))}
+  function curName(k){return k.cid==='__avg'?'میانگین نمرات':k.cid==='__fin'?'میانگین نهایی':k.cid==='__sida'?'نمره کارنامه':colName(k.col,cls.cols.indexOf(k.col))}
   function csvq(x){x=String(x==null?'':x);return /[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
   function copyText(t,okMsg){
     function fb(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');ta.remove();toast(ok?okMsg:'کپی نشد')}catch(e){toast('کپی نشد')}}
@@ -973,7 +973,7 @@ function openGradeExport(){
     download('نمرات-'+cls.name+'-'+nm.replace(/[\\\/:*?"<>|]/g,'-')+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('فایل ساخته شد');
   });
   document.getElementById('gxcsv2').addEventListener('click',function(){
-    var fa=document.getElementById('gxdig').value==='fa',head=['ردیف','نام'].concat(cls.cols.map(colName),['میانگین نمرات','میانگین نهایی','نمره واردشده در سیدا']),lines=[head.map(csvq).join(',')];
+    var fa=document.getElementById('gxdig').value==='fa',head=['ردیف','نام'].concat(cls.cols.map(colName),['میانگین نمرات','میانگین نهایی','نمره کارنامه']),lines=[head.map(csvq).join(',')];
     cls.students.forEach(function(st,i){lines.push([dig(String(i+1),fa),st.name].concat(cls.cols.map(function(c){return cellFile(st,c.id,fa)}),[cellFile(st,'__avg',fa),cellFile(st,'__fin',fa),cellFile(st,'__sida',fa)]).map(csvq).join(','))});
     download('نمرات-'+cls.name+'-همه.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('فایل ساخته شد');
   });

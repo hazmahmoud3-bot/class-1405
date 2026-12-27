@@ -107,6 +107,7 @@ h1,h2,h3,p{margin:0}
 .mine{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mine .stat{text-align:center;min-width:0}
 .mine .v{color:var(--pri)}
+.mine .stat:only-child{grid-column:1/-1}
 .th{font-size:15px;margin-bottom:-6px}
 .mine .v.na{font-size:15px;color:var(--mut);font-weight:400}
 
@@ -433,7 +434,7 @@ function head(){
     (rec?'<button class="btn out" data-act="logout" aria-label="خروج" title="خروج">'+ic('logout')+'<span>خروج</span></button>':'')+
     '</div></div></header>';
 }
-var VER='۹';
+var VER='۱۰';
 function foot(){return '<div class="foot">نسخه صفحه '+VER+(D&&D.v?' | نسخه داده '+fmt(D.v):'')+'</div>'}
 
 /* ---------- حالت‌های بارگذاری / خطا ---------- */
@@ -562,11 +563,11 @@ document.addEventListener('pointerdown',function(e){if(CH&&CH.act!=null&&!e.targ
 function mineHtml(r,avg){
   function box(k,v){return '<div class="card stat"><div class="k">'+k+'</div>'+(v==null?'<div class="v na">هنوز ثبت نشده</div>':'<div class="v">'+fmt(v)+'<small>از ۲۰</small></div>')+'</div>'}
   var sida=(typeof r.sida==='number'&&isFinite(r.sida))?r.sida:null;
-  function pair(a,s){return '<div class="mine rise" style="--i:1">'+box('میانگین نمرات من',a)+box('نمرهٔ ثبت‌شده در سیدا',s)+'</div>'}
+  function pair(a,s,old){return '<div class="mine rise" style="--i:1">'+box('میانگین نمرات من',a)+(old||s!=null?box('نمرهٔ کارنامه',s):'')+'</div>'}
   function num(v){return (typeof v==='number'&&isFinite(v))?v:null}
   var past=Array.isArray(r.past)?r.past:[];
   if(!past.length)return pair(avg,sida);
-  return past.map(function(p){return '<h3 class="th">'+esc(p.t)+'</h3>'+pair(num(p.avg),num(p.sida))}).join('')+
+  return past.map(function(p){return '<h3 class="th">'+esc(p.t)+'</h3>'+pair(num(p.avg),num(p.sida),true)}).join('')+
     '<h3 class="th">'+esc(r.term||'ترم جاری')+' (ترم جاری)</h3>'+pair(avg,sida);
 }
 function scoreList(pts){
