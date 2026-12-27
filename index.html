@@ -104,10 +104,15 @@ h1,h2,h3,p{margin:0}
 .rl{margin-top:4px;font-size:13px;color:var(--mut)}
 @media(max-width:479px){.hero{padding:18px}.ring{width:98px;height:98px}.rc b{font-size:22px}.hero h2{font-size:16.5px}}
 
+.mine{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine .stat{text-align:center;min-width:0}
+.mine .v{color:var(--pri)}
+.mine .v.na{font-size:15px;color:var(--mut);font-weight:400}
+
 /* ---------- Stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sumrow{display:grid;gap:14px}
-@media(min-width:900px){.sumrow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.sumrow .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.sumrow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.sumrow .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{padding:14px 14px 12px;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
 .stat .k{font-size:13px;color:var(--mut);line-height:1.5}
 .stat .v{margin-top:4px;font-size:28px;font-weight:700;line-height:1.25}
@@ -208,11 +213,6 @@ body.wide .topin{max-width:1280px}
 }
 @media(max-width:1099px){.dg.hasrk>.rk{order:3}}
 .rk{padding:16px}
-.rkme{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--pribg);border:1px solid color-mix(in srgb,var(--pri) 35%,var(--line));margin-bottom:12px}
-.rkme .rkn{flex:none;min-width:58px;height:58px;padding:0 8px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--priink);background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 8px 18px -10px var(--pri)}
-.rkme .rkn.na{font-size:22px;background:var(--soft);color:var(--mut);box-shadow:none}
-.rkme b{display:block;font-size:14.5px;line-height:1.5}
-.rkme span{display:block;font-size:13px;color:var(--mut);line-height:1.6}
 .rkl{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:min(60vh,460px);overflow-y:auto;position:relative;overscroll-behavior:contain}
 .rw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--soft);border:1px solid transparent;font-size:14px;line-height:1.5}
 .rw .rn{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line)}
@@ -432,7 +432,7 @@ function head(){
     (rec?'<button class="btn out" data-act="logout" aria-label="خروج" title="خروج">'+ic('logout')+'<span>خروج</span></button>':'')+
     '</div></div></header>';
 }
-var VER='۵';
+var VER='۷';
 function foot(){return '<div class="foot">نسخه صفحه '+VER+(D&&D.v?' | نسخه داده '+fmt(D.v):'')+'</div>'}
 
 /* ---------- حالت‌های بارگذاری / خطا ---------- */
@@ -558,6 +558,11 @@ window.addEventListener('resize',function(){
 document.addEventListener('pointerdown',function(e){if(CH&&CH.act!=null&&!e.target.closest('#chart'))setActive(null)});
 
 /* ---------- داشبورد ---------- */
+function mineHtml(r,avg){
+  function box(k,v){return '<div class="card stat"><div class="k">'+k+'</div>'+(v==null?'<div class="v na">هنوز ثبت نشده</div>':'<div class="v">'+fmt(v)+'<small>از ۲۰</small></div>')+'</div>'}
+  var sida=(typeof r.sida==='number'&&isFinite(r.sida))?r.sida:null;
+  return '<div class="mine rise" style="--i:1">'+box('میانگین نمرات من',avg)+box('نمرهٔ ثبت‌شده در سیدا',sida)+'</div>';
+}
 function scoreList(pts){
   var arr=pts.slice();
   if(sortKey==='high')arr.sort(function(a,b){return b.v-a.v||a.i-b.i});
@@ -607,15 +612,8 @@ function discCard(ds){
 function hasRank(r){return !!(r&&r.rk&&Array.isArray(r.rk.l)&&r.rk.l.length>1)}
 function rankCard(r){
   if(!hasRank(r))return '';
-  var k=r.rk,n=k.n|0,me=(k.i>=0&&k.i<k.l.length)?k.l[k.i]:null,rank=me?(me[1]|0):0;
+  var k=r.rk;
   var medal=['🥇','🥈','🥉'];
-  var box;
-  if(rank>0){
-    var msg=rank===1?'🏆 شما نفر اول کلاس هستید!':(rank<=3?'🎉 در میان سه نفر برتر کلاس هستید':'نفر '+fmt(rank)+' از '+fmt(n)+' نفر');
-    box='<div class="rkme"><div class="rkn" aria-hidden="true">'+fmt(rank)+'</div><div><b>جایگاه شما در کلاس</b><span>'+msg+'</span>'+'</div></div>';
-  }else{
-    box='<div class="rkme"><div class="rkn na" aria-hidden="true">—</div><div><b>جایگاه شما در کلاس</b><span>پس از ثبت اولین نمره، رتبهٔ شما مشخص می‌شود.</span></div></div>';
-  }
   var rows=k.l.map(function(x,i){
     var rr=x[1]|0,mine=(i===k.i);
     var badge=rr>0&&rr<=3?medal[rr-1]:(rr>0?fmt(rr):'—');
@@ -631,7 +629,7 @@ function rankCard(r){
     }).join('')+'</div>';
   }
   return '<aside class="card rk rise" style="--i:1" aria-label="رتبه‌بندی کلاس"><div class="sh"><span class="ci">🏆</span><div><h3>رتبه‌بندی کلاس</h3><div class="sub">بر اساس نمرهٔ نهایی (میانگین + مثبت − منفی) — '+fmt(k.l.length)+' نفر</div></div></div>'+
-    box+pod+'<ol class="rkl" id="rkl">'+rows+'</ol><div class="rkf">نمرهٔ نهایی هر نفر (میانگین نمرات با احتساب مثبت و منفی) جلوی نامش نوشته شده است. هم‌امتیازها رتبهٔ یکسان دارند.</div></aside>';
+    pod+'<ol class="rkl" id="rkl">'+rows+'</ol><div class="rkf">نمرهٔ نهایی هر نفر (میانگین نمرات با احتساب مثبت و منفی) جلوی نامش نوشته شده است. هم‌امتیازها رتبهٔ یکسان دارند.</div></aside>';
 }
 function dash(){
   var r=rec,cols=Array.isArray(r.cols)?r.cols:[],ds=Array.isArray(r.d)?r.d:[];
@@ -645,9 +643,9 @@ function dash(){
   var rk=rankCard(r);
   function wrapDash(top,rest){return h+'<div class="dg'+(rk?' hasrk':'')+'"><div class="g-top">'+top+'</div>'+rk+'<div class="g-rest">'+rest+'</div></div>'}
   if(!n){
-    return wrapDash(heroHtml(r,fin,avg,ds),'<section class="card empty rise" style="--i:1"><div class="em">📚</div><h3>هنوز نمره‌ای ثبت نشده است</h3><p>به محض ثبت اولین نمره، نمودار پیشرفت و آمارها نمایش داده خواهند شد.</p></section>'+(ds.length?discCard(ds):''));
+    return wrapDash(heroHtml(r,fin,avg,ds)+mineHtml(r,avg),'<section class="card empty rise" style="--i:1"><div class="em">📚</div><h3>هنوز نمره‌ای ثبت نشده است</h3><p>به محض ثبت اولین نمره، نمودار پیشرفت و آمارها نمایش داده خواهند شد.</p></section>'+(ds.length?discCard(ds):''));
   }
-  var top='<div class="sumrow">'+heroHtml(r,fin,avg,ds)+'<div class="stats rise" style="--i:1"><div class="card stat"><div class="k">میانگین نمرات</div><div class="v">'+fmt(avg)+'<small>از ۲۰</small></div></div>'+
+  var top=mineHtml(r,avg)+'<div class="sumrow">'+heroHtml(r,fin,avg,ds)+'<div class="stats rise" style="--i:1">'+
      '<div class="card stat"><div class="k">تعداد نمرات</div><div class="v">'+fmt(n)+'</div></div>'+
      '<div class="card stat"><div class="k">بهترین نمره</div><div class="v">'+fmt(best)+'<small>از ۲۰</small></div></div></div></div>';
   var rest='<section class="card rise" style="--i:2"><div class="sh"><span class="ci">📈</span><div><h3>پیشرفت تحصیلی من</h3><div class="sub">بر اساس '+fmt(n)+' نمرهٔ ثبت‌شده، به ترتیب ثبت</div></div></div>'+

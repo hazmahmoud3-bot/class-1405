@@ -507,7 +507,7 @@ function avgHtml(r){
   if(r.final==null)return '—';
   return '<b class="fin '+(r.final<10?'lo':'hi')+'">'+fmt(r.final)+'</b><small>میانگین '+fmt(r.avg)+(r.plus?' +'+fmt(r.plus):'')+(r.minus?' −'+fmt(r.minus):'')+'</small>';
 }
-/* نمره‌ای که معلم خودش دستی وارد می‌کند (ثبت‌شده در سیدا)؛ در میانگین‌ها اثری ندارد و برای دانش‌آموز ارسال نمی‌شود */
+/* نمره‌ای که معلم خودش دستی وارد می‌کند (ثبت‌شده در سیدا)؛ در میانگین‌ها اثری ندارد؛ فقط در رکورد خود دانش‌آموز ارسال می‌شود */
 function sidaText(st){return typeof st.sida==='number'?fmt(st.sida):''}
 function discHtml(r){return '<b class="neg">−'+fmt(r.minus)+'</b> <b class="pos">+'+fmt(r.plus)+'</b>'}
 /* رتبه‌بندی کلاس بر اساس «نمرهٔ نهایی» = میانگین نمرات + مثبت‌ها − منفی‌ها (همان عددی که در جدول معلم و داشبورد دانش‌آموز دیده می‌شود؛
@@ -526,7 +526,7 @@ function classRank(cls){
 function record(cls,st){
   var r=calc(cls,st),cols=[];
   cls.cols.forEach(function(c){var v=st.scores[c.id];if(typeof v==='number')cols.push({s:c.subject||'',r:c.reason||'',v:v})});
-  var rc={name:st.name,cls:cls.name,cols:cols,d:(st.disc||[]).map(function(d){return{t:d.t>0?1:-1,n:d.note||''}}),avg:r.avg,plus:r.plus,minus:r.minus,final:r.final};
+  var rc={name:st.name,cls:cls.name,cols:cols,d:(st.disc||[]).map(function(d){return{t:d.t>0?1:-1,n:d.note||''}}),avg:r.avg,plus:r.plus,minus:r.minus,final:r.final,sida:typeof st.sida==='number'?st.sida:null};
   /* فقط نام و رتبه؛ میانگین هم‌کلاسی‌ها هرگز ارسال نمی‌شود. در حالت «ورود با کد» این بخش داخل رکورد رمزگذاری‌شدهٔ خود دانش‌آموز است. */
   if(S.settings.showRank!==false&&cls.students.length>1){
     var cr=classRank(cls),me=-1;
