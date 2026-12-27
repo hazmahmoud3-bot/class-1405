@@ -107,6 +107,7 @@ h1,h2,h3,p{margin:0}
 .mine{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mine .stat{text-align:center;min-width:0}
 .mine .v{color:var(--pri)}
+.th{font-size:15px;margin-bottom:-6px}
 .mine .v.na{font-size:15px;color:var(--mut);font-weight:400}
 
 /* ---------- Stats ---------- */
@@ -432,7 +433,7 @@ function head(){
     (rec?'<button class="btn out" data-act="logout" aria-label="خروج" title="خروج">'+ic('logout')+'<span>خروج</span></button>':'')+
     '</div></div></header>';
 }
-var VER='۷';
+var VER='۹';
 function foot(){return '<div class="foot">نسخه صفحه '+VER+(D&&D.v?' | نسخه داده '+fmt(D.v):'')+'</div>'}
 
 /* ---------- حالت‌های بارگذاری / خطا ---------- */
@@ -561,7 +562,12 @@ document.addEventListener('pointerdown',function(e){if(CH&&CH.act!=null&&!e.targ
 function mineHtml(r,avg){
   function box(k,v){return '<div class="card stat"><div class="k">'+k+'</div>'+(v==null?'<div class="v na">هنوز ثبت نشده</div>':'<div class="v">'+fmt(v)+'<small>از ۲۰</small></div>')+'</div>'}
   var sida=(typeof r.sida==='number'&&isFinite(r.sida))?r.sida:null;
-  return '<div class="mine rise" style="--i:1">'+box('میانگین نمرات من',avg)+box('نمرهٔ ثبت‌شده در سیدا',sida)+'</div>';
+  function pair(a,s){return '<div class="mine rise" style="--i:1">'+box('میانگین نمرات من',a)+box('نمرهٔ ثبت‌شده در سیدا',s)+'</div>'}
+  function num(v){return (typeof v==='number'&&isFinite(v))?v:null}
+  var past=Array.isArray(r.past)?r.past:[];
+  if(!past.length)return pair(avg,sida);
+  return past.map(function(p){return '<h3 class="th">'+esc(p.t)+'</h3>'+pair(num(p.avg),num(p.sida))}).join('')+
+    '<h3 class="th">'+esc(r.term||'ترم جاری')+' (ترم جاری)</h3>'+pair(avg,sida);
 }
 function scoreList(pts){
   var arr=pts.slice();
@@ -609,28 +615,6 @@ function discCard(ds){
     '<div class="db" aria-hidden="true"><i class="p" style="width:'+(pl/tot*100).toFixed(1)+'%"></i><i class="n" style="width:'+(mi/tot*100).toFixed(1)+'%"></i></div>'+
     '<ul class="dl">'+ds.map(function(d){var p=d&&d.t>0,nt=d&&d.n?String(d.n):'';return '<li class="de '+(p?'p':'n')+'"><span class="tg" dir="ltr">'+(p?'+۱':'−۱')+'</span><span class="nt'+(nt?'':' e')+'">'+(nt?esc(nt):'بدون توضیح')+'</span></li>'}).join('')+'</ul></section>';
 }
-function hasRank(r){return !!(r&&r.rk&&Array.isArray(r.rk.l)&&r.rk.l.length>1)}
-function rankCard(r){
-  if(!hasRank(r))return '';
-  var k=r.rk;
-  var medal=['🥇','🥈','🥉'];
-  var rows=k.l.map(function(x,i){
-    var rr=x[1]|0,mine=(i===k.i);
-    var badge=rr>0&&rr<=3?medal[rr-1]:(rr>0?fmt(rr):'—');
-    var av=(x[2]!=null&&isFinite(x[2]))?'<span class="rav" dir="ltr">'+fmt(x[2])+'</span>':'<span class="rav na">—</span>';
-    return '<li class="rw'+(mine?' me':'')+(rr>0&&rr<=3?' m'+rr:'')+(rr===0?' nr':'')+'"'+(mine?' aria-current="true"':'')+'><span class="rn">'+badge+'</span><span class="rnm">'+esc(x[0])+'</span>'+(mine?'<em class="you">شما</em>':'')+av+'</li>';
-  }).join('');
-  var tops=k.l.map(function(x,i){return{x:x,i:i}}).filter(function(o){var q=o.x[1]|0;return q>0&&q<=3});
-  var pod='';
-  if(tops.length){
-    pod='<div class="pod"><div class="podt">🏅 سه نفر برتر کلاس</div>'+tops.map(function(o){
-      var q=o.x[1]|0,mine=(o.i===k.i);
-      return '<div class="pr'+(mine?' me':'')+'"><span class="pm">'+medal[q-1]+'</span><span class="pn">'+esc(o.x[0])+(mine?' (شما)':'')+'</span><b class="pa" dir="ltr">'+((o.x[2]!=null&&isFinite(o.x[2]))?fmt(o.x[2]):'—')+'</b></div>';
-    }).join('')+'</div>';
-  }
-  return '<aside class="card rk rise" style="--i:1" aria-label="رتبه‌بندی کلاس"><div class="sh"><span class="ci">🏆</span><div><h3>رتبه‌بندی کلاس</h3><div class="sub">بر اساس نمرهٔ نهایی (میانگین + مثبت − منفی) — '+fmt(k.l.length)+' نفر</div></div></div>'+
-    pod+'<ol class="rkl" id="rkl">'+rows+'</ol><div class="rkf">نمرهٔ نهایی هر نفر (میانگین نمرات با احتساب مثبت و منفی) جلوی نامش نوشته شده است. هم‌امتیازها رتبهٔ یکسان دارند.</div></aside>';
-}
 function dash(){
   var r=rec,cols=Array.isArray(r.cols)?r.cols:[],ds=Array.isArray(r.d)?r.d:[];
   var pts=[];cols.forEach(function(c){if(c&&typeof c.v==='number'&&isFinite(c.v))pts.push({i:pts.length,t:String(c.s||''),r:String(c.r||''),v:c.v})});
@@ -640,8 +624,7 @@ function dash(){
   VIEW={pts:pts};
   var h='';
   if(LOADFAIL)h+='<div class="alert" role="alert"><span>بروزرسانی انجام نشد؛ اطلاعات قبلی نمایش داده می‌شود.</span><button class="btn" data-act="refresh">تلاش مجدد</button></div>';
-  var rk=rankCard(r);
-  function wrapDash(top,rest){return h+'<div class="dg'+(rk?' hasrk':'')+'"><div class="g-top">'+top+'</div>'+rk+'<div class="g-rest">'+rest+'</div></div>'}
+  function wrapDash(top,rest){return h+'<div class="dg"><div class="g-top">'+top+'</div><div class="g-rest">'+rest+'</div></div>'}
   if(!n){
     return wrapDash(heroHtml(r,fin,avg,ds)+mineHtml(r,avg),'<section class="card empty rise" style="--i:1"><div class="em">📚</div><h3>هنوز نمره‌ای ثبت نشده است</h3><p>به محض ثبت اولین نمره، نمودار پیشرفت و آمارها نمایش داده خواهند شد.</p></section>'+(ds.length?discCard(ds):''));
   }
@@ -660,8 +643,6 @@ function afterDash(){
     var rg=document.getElementById('ringp');if(rg)rg.style.strokeDashoffset=rg.getAttribute('data-off');
   })});
   animateBars();
-  var rl=document.getElementById('rkl'),mine=rl&&rl.querySelector('.rw.me');
-  if(rl&&mine)rl.scrollTop=Math.max(0,mine.offsetTop-(rl.clientHeight-mine.offsetHeight)/2);
 }
 
 /* ---------- رندر اصلی ---------- */
@@ -671,7 +652,7 @@ function render(err){
     var ds=!!(rec||LS.get('gb_code'));
     $app.innerHTML=head()+'<main class="wrap'+(ds?'':' narrow')+'" aria-busy="true">'+(ds?skelDash():skelAuth())+foot()+'</main>';return;
   }
-  if(rec){var dh=dash();$app.innerHTML=head()+'<main class="wrap'+(hasRank(rec)?' wide':'')+'">'+dh+foot()+'</main>';if(hasRank(rec))document.body.classList.add('wide');afterDash();return}
+  if(rec){var dh=dash();$app.innerHTML=head()+'<main class="wrap">'+dh+foot()+'</main>';afterDash();return}
   if(!D){$app.innerHTML=head()+'<main class="wrap narrow">'+errCard()+foot()+'</main>';return}
   if(D.requireCode){
     var warn=D.list?'':'اطلاعات موجود قدیمی است. معلم باید در پنل معلم دوباره «ثبت آنلاین» را بزند.';

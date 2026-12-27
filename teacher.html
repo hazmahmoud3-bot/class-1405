@@ -523,10 +523,23 @@ function classRank(cls){
   sc.forEach(function(x,i){if(prev===null||Math.abs(x.a-prev)>1e-9){pr=i+1;prev=x.a}rank[x.s.id]=pr});
   return{order:sc.concat(no),rank:rank,n:sc.length};
 }
+/* نتیجهٔ همین دانش‌آموز در ترم‌های بایگانی‌شده؛ با کد ملی (و اگر کد ندارد، با نام کلاس و نام) پیدا می‌شود */
+function pastTerms(cls,st){
+  var out=[];
+  (S.terms||[]).forEach(function(t){
+    var pc=null,ps=null;
+    t.classes.some(function(c){var x=c.students.find(function(s){return st.code?s.code===st.code:(!s.code&&c.name===cls.name&&s.name===st.name)});if(x){pc=c;ps=x}return !!x});
+    if(!ps)return;
+    var r=calc(pc,ps,!!t.cap20);
+    out.push({t:t.name,avg:r.avg,final:r.final,sida:typeof ps.sida==='number'?ps.sida:null});
+  });
+  return out;
+}
 function record(cls,st){
   var r=calc(cls,st),cols=[];
   cls.cols.forEach(function(c){var v=st.scores[c.id];if(typeof v==='number')cols.push({s:c.subject||'',r:c.reason||'',v:v})});
   var rc={name:st.name,cls:cls.name,cols:cols,d:(st.disc||[]).map(function(d){return{t:d.t>0?1:-1,n:d.note||''}}),avg:r.avg,plus:r.plus,minus:r.minus,final:r.final,sida:typeof st.sida==='number'?st.sida:null};
+  var past=pastTerms(cls,st);if(past.length){rc.past=past;rc.term=S.termName}
   /* فقط نام و رتبه؛ میانگین هم‌کلاسی‌ها هرگز ارسال نمی‌شود. در حالت «ورود با کد» این بخش داخل رکورد رمزگذاری‌شدهٔ خود دانش‌آموز است. */
   if(S.settings.showRank!==false&&cls.students.length>1){
     var cr=classRank(cls),me=-1;
