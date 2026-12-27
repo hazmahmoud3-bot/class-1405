@@ -255,6 +255,9 @@ body.dnd,body.dnd *{cursor:grabbing!important;user-select:none!important;-webkit
 .toast .btn{margin-right:10px;color:var(--ink)}
 
 /* انتخاب‌گر تاریخ شمسی */
+.rpimg{display:block;width:100%;height:auto;border-radius:12px;background:#fff;cursor:zoom-in}
+.rpfull{position:fixed;inset:0;z-index:120;background:#fff;overflow:auto;cursor:zoom-out}
+.rpfull img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}
 .jdp{position:fixed;z-index:200;width:292px;background:var(--card);border:1.5px solid var(--yel);border-radius:18px;padding:10px;box-shadow:0 18px 40px -10px rgba(5,9,28,.85);color:var(--ink);direction:rtl;font-size:14px}
 .jdp .jh{display:flex;gap:6px;align-items:center;margin-bottom:8px}
 .jdp .jh select{flex:1;min-width:0;min-height:36px;padding:0 6px;font-size:14px;border-radius:10px}
@@ -686,7 +689,7 @@ function archTable(t,c){
   var cap=!!t.cap20,h='<div class="tw"><table class="gt"><thead><tr><th class="nm">دانش‌آموز</th>';
   c.cols.forEach(function(x,i){h+='<th>'+(esc(x.subject)||('#'+fmt(i+1)))+(x.date?'<br><small>'+esc(x.date)+'</small>':'')+'</th>'});
   h+='<th>نمره انضباطی</th><th>غیبت</th><th>نمره کارنامه</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
-  c.students.forEach(function(s,i){var r=calc(c,s,cap);h+='<tr><td class="nm"><span class="idx">'+fmt(i+1)+'</span>'+esc(s.name)+'</td>';
+  c.students.forEach(function(s,i){var r=calc(c,s,cap);h+='<tr><td class="nm"><span class="idx">'+fmt(i+1)+'</span><button class="lnk" data-act="report" data-t="'+t.id+'" data-cl="'+c.id+'" data-s="'+s.id+'" title="کارنامه">'+esc(s.name)+' 📄</button></td>';
     c.cols.forEach(function(x){var v=s.scores[x.id];h+='<td>'+(typeof v==='number'?fmt(v):(v==='غ'?'غ':''))+'</td>'});
     h+='<td>'+discHtml(r)+'</td><td>'+fmt((s.abs||[]).length)+'</td><td>'+(sidaText(s)||'—')+'</td><td class="av">'+avgHtml(r)+'</td></tr>'});
   return h+'</tbody></table></div>';
@@ -711,7 +714,7 @@ function renderTable(){
     if(!hits.length){box.innerHTML='<div class="card empty">در هیچ‌یک از کلاس‌ها دانش‌آموزی با این مشخصات پیدا نشد.</div>';return}
     var gh='<div class="sub" style="margin:6px 2px">'+fmt(hits.length)+' نتیجه در بین همهٔ کلاس‌ها — روی نام دانش‌آموز بزنید تا وارد کلاس و ردیف او شوید و نمره بنویسید.</div><div class="tw"><table class="gt"><thead><tr><th class="nm">دانش‌آموز</th><th>کلاس</th><th class="nidcol">کد ملی</th><th class="sidah">نمره<br>کارنامه</th><th class="av">میانگین نهایی</th></tr></thead><tbody>';
     hits.forEach(function(h2){var r=calc(h2.c,h2.s);
-      gh+='<tr><td class="nm"><span class="idx">'+fmt(h2.i+1)+'</span><button class="lnk" data-act="gostu" data-cl="'+h2.c.id+'" data-s="'+h2.s.id+'">'+esc(h2.s.name)+'</button></td><td style="text-align:center">'+esc(h2.c.name)+'</td><td class="nidcol" style="text-align:center;font-family:monospace">'+esc(h2.s.code||'—')+'</td><td style="text-align:center;font-weight:700">'+(sidaText(h2.s)||'—')+'</td><td class="av">'+avgHtml(r)+'</td></tr>'});
+      gh+='<tr><td class="nm"><span class="idx">'+fmt(h2.i+1)+'</span><button class="lnk" data-act="gostu" data-cl="'+h2.c.id+'" data-s="'+h2.s.id+'">'+esc(h2.s.name)+'</button> <button class="lnk" data-act="report" data-cl="'+h2.c.id+'" data-s="'+h2.s.id+'" title="کارنامه">📄</button></td><td style="text-align:center">'+esc(h2.c.name)+'</td><td class="nidcol" style="text-align:center;font-family:monospace">'+esc(h2.s.code||'—')+'</td><td style="text-align:center;font-weight:700">'+(sidaText(h2.s)||'—')+'</td><td class="av">'+avgHtml(r)+'</td></tr>'});
     box.innerHTML=gh+'</tbody></table></div>';return;
   }
   if(!cls.students.length){box.innerHTML='<div class="card empty">این کلاس هنوز دانش‌آموزی ندارد. از «ورود اسامی» یا «دانش‌آموز» استفاده کنید.</div>';return}
@@ -722,7 +725,7 @@ function renderTable(){
   cls.students.forEach(function(st,i){
     if(q&&nrm(st.name).indexOf(q)<0)return;
     var r=calc(cls,st);
-    h+='<tr data-row="'+st.id+'"><td class="nm">'+(q?'':'<span class="dh" data-drag="'+st.id+'" title="بکشید و جابه‌جا کنید">⋮⋮</span>')+'<span class="idx">'+fmt(i+1)+'</span><button class="lnk" data-act="stu" data-s="'+st.id+'">'+esc(st.name)+(st.code?'':' <span style="color:var(--bad)" title="کد ملی ثبت نشده">⚠</span>')+'</button></td><td class="nidcol"><input class="nid" inputmode="numeric" maxlength="10" data-s="'+st.id+'" value="'+esc(st.code||'')+'" placeholder="کد ملی" style="width:100%;min-width:110px;text-align:center;font-family:monospace"></td>';
+    h+='<tr data-row="'+st.id+'"><td class="nm">'+(q?'':'<span class="dh" data-drag="'+st.id+'" title="بکشید و جابه‌جا کنید">⋮⋮</span>')+'<span class="idx">'+fmt(i+1)+'</span><button class="lnk" data-act="report" data-s="'+st.id+'" title="کارنامه و مشخصات">'+esc(st.name)+(st.code?'':' <span style="color:var(--bad)" title="کد ملی ثبت نشده">⚠</span>')+'</button></td><td class="nidcol"><input class="nid" inputmode="numeric" maxlength="10" data-s="'+st.id+'" value="'+esc(st.code||'')+'" placeholder="کد ملی" style="width:100%;min-width:110px;text-align:center;font-family:monospace"></td>';
     cls.cols.forEach(function(c){var v=st.scores[c.id],ab=(v==='غ');h+='<td><input class="sc'+(ab?' isab':'')+'" inputmode="decimal" data-c="'+c.id+'" data-s="'+st.id+'" value="'+(typeof v==='number'?fmt(v):(ab?'غ':''))+'"></td>'});
     h+='<td><div class="disc"><button class="b n" data-act="dm" data-s="'+st.id+'" title="منفی">−</button><button class="lnk dc" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش موارد مثبت/منفی">'+discHtml(r)+'</button><button class="b p" data-act="dp" data-s="'+st.id+'" title="مثبت">+</button></div></td><td><div class="abs"><button class="b" data-act="ab" data-s="'+st.id+'" title="ثبت غیبت برای امروز">＋ غایب</button><button class="lnk ac" data-act="stu" data-s="'+st.id+'" title="مشاهده و ویرایش غیبت‌ها">'+absHtml(st)+'</button></div></td><td><input class="sc sida" inputmode="decimal" aria-label="نمره کارنامه" data-c="__sida" data-s="'+st.id+'" value="'+sidaText(st)+'"></td><td class="av">'+avgHtml(r)+'</td></tr>';
   });
@@ -766,6 +769,156 @@ function openStudent(sid){
   st.abs.forEach(function(a){h+='<div class="ent"><input class="ad" data-a="'+a.id+'" inputmode="numeric" placeholder="۱۴۰۵/۰۸/۰۲" value="'+esc(a.d)+'"><input class="an" data-a="'+a.id+'" placeholder="توضیح (اختیاری)" value="'+esc(a.note||'')+'"><button class="btn sm dan" data-m="delabs" data-a="'+a.id+'">✕</button></div>'});
   h+='<div class="row"><button class="btn" data-m="addabs">＋ غیبت امروز</button></div><div class="row" style="margin-top:16px"><button class="btn pri" data-m="close">بستن</button><button class="btn dan" data-m="delstu">حذف دانش‌آموز</button></div>';
   openModal(h);
+}
+
+/* ---------- کارنامهٔ تکی دانش‌آموز (ترم جاری و ترم‌های بایگانی) ---------- */
+function reportEntries(tid,clId,sid){
+  var all=(S.terms||[]).map(function(t){return{id:t.id,name:t.name,classes:t.classes,cap:!!t.cap20}});
+  all.push({id:'',name:S.termName,classes:S.classes,cap:!!S.settings.cap20});
+  var bt=all.find(function(t){return t.id===tid}),bc=bt&&bt.classes.find(function(c){return c.id===clId}),bs=findStu(bc,sid);
+  if(!bs)return null;
+  var list=[];
+  all.forEach(function(t){
+    var pc=null,ps=null;
+    if(t===bt){pc=bc;ps=bs}
+    else t.classes.some(function(c){
+      var x=c.students.find(function(s){return(bs.code&&s.code)?s.code===bs.code:(c.name===bc.name&&nrm(s.name)===nrm(bs.name))});
+      if(x){pc=c;ps=x}return !!x;
+    });
+    if(ps)list.push({id:t.id,term:t.name,cap:t.cap,cls:pc,st:ps});
+  });
+  return{st:bs,list:list};
+}
+var RP_FONT='Vazirmatn,Tahoma,sans-serif';
+function drawReport(st,list,extra){
+  var W=720,P=28,IW=W-P*2,ops=[],y=0;
+  var cv=document.createElement('canvas'),x=cv.getContext('2d');
+  function font(sz,b){return (b?'700 ':'400 ')+sz+'px '+RP_FONT}
+  function wrap(text,max,sz,b){
+    x.font=font(sz,b);
+    var out=[],line='';
+    String(text).split(/\s+/).filter(Boolean).forEach(function(w){
+      var t=line?line+' '+w:w;
+      if(x.measureText(t).width<=max){line=t;return}
+      if(line)out.push(line);
+      line='';
+      Array.from(w).forEach(function(ch){if(x.measureText(line+ch).width>max&&line){out.push(line);line=''}line+=ch});
+    });
+    if(line)out.push(line);
+    return out.length?out:[''];
+  }
+  function rect(rx,ry,w,h,col){ops.push(function(){x.fillStyle=col;x.fillRect(rx,ry,w,h)})}
+  function text(t,tx,ty,sz,b,col,al){ops.push(function(){x.font=font(sz,b);x.fillStyle=col;x.textAlign=al||'right';x.textBaseline='middle';x.direction='rtl';x.fillText(t,tx,ty)})}
+  function para(t,sz,b,col){wrap(t,IW,sz,b).forEach(function(l){text(l,W-P,y+sz*.85,sz,b,col);y+=sz*1.75})}
+
+  var head=wrap(S.settings.title||'کارنامه',IW,24,true),hh=head.length*40+28;
+  rect(0,0,W,hh,'#2d3b66');
+  head.forEach(function(l,i){text(l,W/2,34+i*40,24,true,'#ffe066','center')});
+  y=hh+16;
+  para('نام و نام خانوادگی: '+st.name,24,true,'#1c2547');
+  para('کد ملی: '+(st.code?faDigits(st.code):'ثبت نشده'),20,false,'#1c2547');
+  para('تاریخ صدور: '+new Date().toLocaleDateString('fa-IR'),16,false,'#5d678c');
+
+  var wN=56,wD=140,wS=96,wT=IW-wN-wD-wS;
+  var xR=W-P,cN=xR-wN/2,cT=xR-wN-10,cD=xR-wN-wT-wD/2,cS=P+wS/2;
+  list.forEach(function(e){
+    var cls=e.cls,s=e.st,r=calc(cls,s,e.cap);
+    y+=14;
+    rect(P,y,IW,46,'#b9774a');
+    text(e.term+' — کلاس '+cls.name,W-P-14,y+23,20,true,'#ffffff');
+    y+=46;
+    rect(P,y,IW,40,'#e7eaf6');
+    text('ردیف',cN,y+20,16,true,'#1c2547','center');
+    text('عنوان نمره',cT,y+20,16,true,'#1c2547');
+    text('تاریخ',cD,y+20,16,true,'#1c2547','center');
+    text('نمره',cS,y+20,16,true,'#1c2547','center');
+    y+=40;
+    var n=0;
+    cls.cols.forEach(function(c,i){
+      var v=s.scores[c.id];
+      if(v===undefined&&!c.subject&&!c.date&&!c.reason)return;
+      var tl=wrap(c.subject||('نمرهٔ '+fmt(i+1)),wT-20,18,true),rl=c.reason?wrap(c.reason,wT-20,15):[];
+      var h=14+tl.length*30+rl.length*26;
+      if(n%2)rect(P,y,IW,h,'#f6f7fc');
+      var mid=y+h/2;
+      text(fmt(++n),cN,mid,17,false,'#5d678c','center');
+      tl.forEach(function(l,k){text(l,cT,y+22+k*30,18,true,'#1c2547')});
+      rl.forEach(function(l,k){text(l,cT,y+20+tl.length*30+k*26,15,false,'#5d678c')});
+      text(c.date?faDigits(c.date):'—',cD,mid,16,false,'#1c2547','center');
+      text(typeof v==='number'?fmt(v):(v==='غ'?'غایب':'—'),cS,mid,20,true,v==='غ'||(typeof v==='number'&&v<10)?'#c0264a':'#1c2547','center');
+      y+=h;rect(P,y,IW,1,'#d5daee');
+    });
+    if(!n){para('نمره‌ای ثبت نشده است.',17,false,'#5d678c')}
+    y+=8;
+    para('میانگین نمرات: '+(r.avg==null?'—':fmt(r.avg)),20,true,'#1c2547');
+    para('میانگین نهایی: '+(r.final==null?'—':fmt(r.final)),20,true,'#1c2547');
+    if(typeof s.sida==='number')para('نمره کارنامه: '+fmt(s.sida),20,true,'#1c2547');
+    if(extra){
+      para('انضباط: '+fmt(r.plus)+' مثبت، '+fmt(r.minus)+' منفی',17,false,'#1c2547');
+      (s.disc||[]).forEach(function(d){if(d.note)para((d.t>0?'مثبت: ':'منفی: ')+d.note,15,false,d.t>0?'#177a55':'#c0264a')});
+      var ab=s.abs||[];
+      para('غیبت: '+fmt(ab.length)+' روز'+(ab.length?' ('+ab.map(function(a){return faDigits(a.d)+(a.note?' - '+a.note:'')}).join('، ')+')':''),17,false,'#1c2547');
+    }
+  });
+  y+=20;
+  var k=Math.min(2,Math.sqrt(14e6/(W*y)));
+  cv.width=Math.round(W*k);cv.height=Math.round(y*k);
+  x.setTransform(k,0,0,k,0,0);
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,y);
+  ops.forEach(function(f){f()});
+  return cv;
+}
+function openReport(tid,clId,sid){
+  var data=reportEntries(tid,clId,sid);if(!data)return;
+  var me=M={type:'report'},st=data.st,blob=null,url='',seq=0;
+  var fileName='کارنامه '+st.name.replace(/[\\\/:*?"<>|]/g,' ')+'.png';
+  var h='<h2>کارنامهٔ «'+esc(st.name)+'»</h2>';
+  if(data.list.length>1){
+    h+='<div class="lbl">ترم</div><select id="rpterm" style="width:100%">'+data.list.slice().reverse().map(function(e){return '<option value="t'+e.id+'"'+(e.id===tid?' selected':'')+'>'+esc(e.term)+'</option>'}).join('')+'<option value="all">همهٔ ترم‌ها</option></select>';
+  }
+  h+='<label class="row"><input type="checkbox" id="rpextra" checked style="flex:none;min-width:0"> نمایش انضباط و غیبت</label>';
+  h+='<div class="row"><button class="btn pri" id="rpdl" disabled>⬇ دانلود تصویر</button><button class="btn" id="rpshare" disabled>📤 ارسال</button>'+(tid?'':'<button class="btn" id="rpedit">✏ ویرایش مشخصات</button>')+'<button class="btn" data-m="close">بستن</button></div>';
+  h+='<div class="sub" style="margin-bottom:8px">برای اسکرین‌شات، روی تصویر بزنید تا تمام‌صفحه شود.</div><div id="rpbox"><div class="sub">در حال ساخت…</div></div>';
+  openModal(h);
+  var $=function(i){return document.getElementById(i)};
+  function make(){
+    var my=++seq;blob=null;$('rpdl').disabled=$('rpshare').disabled=true;
+    var sel=$('rpterm'),v=sel?sel.value:'t'+tid;
+    var list=v==='all'?data.list:data.list.filter(function(e){return 't'+e.id===v});
+    var extra=$('rpextra').checked;
+    var fonts=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 18px Vazirmatn','نمره۱۲'),document.fonts.load('700 18px Vazirmatn','نمره۱۲')]):Promise.resolve();
+    var wait=new Promise(function(res){setTimeout(res,2500)});
+    Promise.race([fonts,wait]).catch(function(){}).then(function(){
+      if(M!==me||my!==seq)return;
+      drawReport(st,list,extra).toBlob(function(b){
+        if(M!==me||my!==seq)return;
+        if(!b){$('rpbox').innerHTML='<div class="sub">ساخت تصویر ممکن نشد.</div>';return}
+        blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
+        $('rpbox').innerHTML='<img class="rpimg" id="rpimg" alt="کارنامه" src="'+url+'">';
+        $('rpdl').disabled=$('rpshare').disabled=false;
+        $('rpimg').addEventListener('click',function(){
+          var f=document.createElement('div');f.className='rpfull';f.innerHTML='<img alt="کارنامه" src="'+url+'">';
+          f.addEventListener('click',function(){f.remove()});$('rpbox').appendChild(f);
+        });
+      },'image/png');
+    });
+  }
+  function save(){
+    var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fileName;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);
+  }
+  $('rpdl').addEventListener('click',function(){if(blob)save()});
+  $('rpshare').addEventListener('click',function(){
+    if(!blob)return;
+    var file=null;try{file=new File([blob],fileName,{type:'image/png'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(function(e){if(!e||e.name!=='AbortError'){save();toast('ارسال مستقیم ممکن نشد؛ تصویر دانلود شد')}});
+    }else{save();toast('این مرورگر ارسال مستقیم ندارد؛ تصویر دانلود شد')}
+  });
+  if($('rpterm'))$('rpterm').addEventListener('change',make);
+  $('rpextra').addEventListener('change',make);
+  if($('rpedit'))$('rpedit').addEventListener('click',function(){openStudent(sid)});
+  make();
 }
 
 /* ---------- ورود اسامی ---------- */
@@ -1744,6 +1897,7 @@ function act(a,b){
   else if(a==='doc'){openDoc(b.dataset.c)}
   else if(a==='gostu'){goStudentRow(b.dataset.cl,b.dataset.s)}
   else if(a==='stu'){openStudent(b.dataset.s)}
+  else if(a==='report'){openReport(b.dataset.t||'',b.dataset.cl||curClass,b.dataset.s)}
   else if(a==='dp'){addDisc(b.dataset.s,1)}
   else if(a==='dm'){addDisc(b.dataset.s,-1)}
   else if(a==='ab'){addAbs(b.dataset.s)}
